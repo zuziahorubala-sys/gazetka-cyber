@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gazetka Cyber — 04.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef; --paper: #fffdf9; --ink: #1b1a18; --muted: #6a655c; --rule: #dad4c7;
+    --accent: #b3261e; --accent-soft: #fbe9e7; --hot: #8a1c14;
+    --ok: #1b6b3a; --ok-soft: #e6f4ea; --pl: #7a2e8c; --pl-soft: #f4e8f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141312; --paper: #1c1b19; --ink: #ece8e1; --muted: #a39d92; --rule: #36322d;
+      --accent: #ff8a80; --accent-soft: #3a1f1d; --hot: #ffb4ab;
+      --ok: #7fd49b; --ok-soft: #18301f; --pl: #e2a8f0; --pl-soft: #33203a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  code { font-size: 13px; background: var(--bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  /* winieta */
+  header.masthead { position: relative; text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .masthead h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: clamp(38px, 8vw, 72px); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+  .masthead h1 .red { color: var(--accent); }
+  .lang-btn { position: absolute; top: 0; right: 0; font: 600 13px Inter, sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .lang-btn:hover { border-color: var(--ink); }
+  @media (max-width: 600px) { .lang-btn { position: static; margin-bottom: 12px; } }
+  html[data-lang="en"] .lang-pl { display: none; }
+  html:not([data-lang="en"]) .lang-en { display: none; }
+  .dateline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+  nav.toc a { text-decoration: none; color: var(--muted); }
+  nav.toc a:hover { color: var(--ink); }
+
+  /* strona 1 */
+  .front { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+  @media (max-width: 820px) { .front { grid-template-columns: 1fr; } }
+  .heroes { display: flex; flex-direction: column; gap: 20px; }
+  .hero { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 8px; padding: 22px 24px; }
+  .hero h2 { font-family: Fraunces, Georgia, serif; font-size: clamp(24px, 3.8vw, 34px); line-height: 1.15; margin: 4px 0 12px; }
+  .hero.second h2 { font-size: clamp(21px, 3vw, 26px); }
+  .hero p { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; margin: 0 0 12px; }
+  .more { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent); }
+  .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .kicker.pl { color: var(--pl); }
+  .briefs h3 { font-family: Fraunces, Georgia, serif; font-size: 20px; margin: 0 0 10px; }
+  ol.top { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  ol.top li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; gap: 4px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; }
+  ol.top li::before { content: counter(n); font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 18px; color: var(--muted); }
+  ol.top li a { font-weight: 600; text-decoration: none; }
+  ol.top li a:hover { text-decoration: underline; }
+
+  /* liczniki na stronie 1 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 0; }
+  @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 28px; line-height: 1.1; }
+  .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* sekcje i artykuły */
+  h2.section { font-family: Fraunces, Georgia, serif; font-size: 30px; margin: 56px 0 8px; padding-top: 10px; border-top: 3px solid var(--ink); }
+  article.full { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 24px 28px; margin-top: 20px; scroll-margin-top: 16px; }
+  @media (max-width: 600px) { article.full { padding: 18px 16px; } }
+  article.full h3 { font-family: Fraunces, Georgia, serif; font-size: clamp(21px, 3vw, 27px); line-height: 1.2; margin: 6px 0 10px; }
+  article.full .lead { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; font-weight: 600; margin: 0 0 14px; }
+  article.full .body p { font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.7; margin: 0 0 14px; }
+  article.full .body h4 { font: 600 13px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 0 6px; }
+  .todo { background: var(--ok-soft); border-left: 4px solid var(--ok); border-radius: 4px; padding: 12px 16px; margin: 16px 0; font-size: 15px; }
+  .todo b { color: var(--ok); }
+  .sources { border-top: 1px dashed var(--rule); margin-top: 18px; padding-top: 12px; font-size: 13px; color: var(--muted); }
+  .sources b { color: var(--ink); font-weight: 600; }
+  .sources ul { margin: 4px 0 0; padding-left: 18px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .pair { grid-template-columns: 1fr; } }
+
+  /* wszystkie newsy */
+  .news-tools { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .news-filter { width: 100%; font: 15px Inter, sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; }
+  .news-filter:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips a { font-size: 12px; font-weight: 600; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); color: var(--muted); }
+  .chips a:hover { color: var(--ink); border-color: var(--ink); }
+  .cat { scroll-margin-top: 110px; }
+  .cat h3 { font-family: Fraunces, Georgia, serif; font-size: 22px; margin: 28px 0 0; display: flex; align-items: baseline; gap: 10px; }
+  .cat h3 .count { font: 600 12px Inter, sans-serif; color: var(--muted); }
+  .cat.pl h3 { color: var(--pl); }
+  ul.brief { list-style: none; padding: 0; margin: 10px 0 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+  ul.brief li { padding: 12px 18px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.5; }
+  ul.brief li:first-child { border-top: 0; }
+  ul.brief b { font-weight: 600; }
+  ul.brief .src { font-size: 13px; color: var(--muted); }
+  ul.brief .hot { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--paper); background: var(--hot); border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 1px; }
+  .no-results { display: none; color: var(--muted); font-size: 15px; padding: 16px 0; }
+  footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; color: var(--muted); }
+  /* filtrowanie, nawigacja */
+  button.stat { font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; }
+  button.stat:hover, button.stat.on { border-color: var(--accent); }
+  button.stat.on b { color: var(--accent); }
+  .chips button { font: 600 12px Inter, sans-serif; padding: 4px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); color: var(--muted); cursor: pointer; }
+  .chips button:hover { color: var(--ink); border-color: var(--ink); }
+  .chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .f-off { display: none !important; }
+  .pair.solo { grid-template-columns: 1fr; }
+  .filter-note { display: none; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .filter-note.show { display: block; }
+  .filter-note button { font: 600 13px Inter, sans-serif; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  nav.toc .sub { font-weight: 500; }
+  .to-top { position: fixed; right: 16px; bottom: 16px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 600 18px Inter, sans-serif; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+  .to-top:hover { border-color: var(--accent); color: var(--accent); }</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">🇬🇧 English</button>
+    <h1><span class="lang-pl">Gazetka <span class="red">Cyber</span></span><span class="lang-en"><span class="red">Cyber</span> Daily</span></h1>
+  </header>
+
+  <!-- ==================== POLSKI ==================== -->
+  <div class="lang-pl" lang="pl">
+  <div class="dateline"><span>Piątek, 4 grudnia 2026</span><span>Wydanie nr 17</span><span>319 wpisów · 398 kont · 64 newsy</span></div>
+  <nav class="toc">
+    <a href="#strona1">Strona 1</a>
+    <a href="#artykuly">Artykuły</a>
+    <a href="#newsy">Wszystkie newsy</a>
+    <a class="sub" href="#k-polska">Polska</a>
+    <a class="sub" href="#k-zeroday">Zero-day</a>
+    <a class="sub" href="#k-podatnosci">Podatności</a>
+    <a class="sub" href="#k-ransomware">Ransomware</a>
+    <a class="sub" href="#k-wycieki">Wycieki</a>
+    <a class="sub" href="#k-malware">Malware</a>
+    <a class="sub" href="#k-apt">APT</a>
+    <a class="sub" href="#k-phishing">Phishing</a>
+    <a class="sub" href="#k-chmura">Tożsamość</a>
+    <a class="sub" href="#k-intel">Threat intel</a>
+    <a class="sub" href="#k-prawo">Prawo</a>
+    <a class="sub" href="#k-narzedzia">Narzędzia</a>
+    <a class="sub" href="#k-lektury">Lektury</a>
+  </nav>
+
+  <!-- ============ STRONA 1 ============ -->
+  <section class="front" id="strona1">
+    <div class="heroes">
+      <div class="hero">
+        <div class="kicker">Temat dnia</div>
+        <h2>Brytyjskie NCSC: odkrycie dotyczące kryptografii „jest nowe i prawdziwe”, ale nie ma bezpośredniego zagrożenia. Cloudflare przyspiesza o dwa lata</h2>
+        <p>Drugi dzień kryptograficznego zamieszania przyniósł pierwsze potwierdzenie spoza USA. Były szef cyberbezpieczeństwa NSA Rob Joyce studzi emocje: RSA nie jest złamane, to wezwanie strategiczne, a nie alarm. Środowisko wciąż domaga się szczegółów.</p>
+        <a class="more" href="#a-pqc">Czytaj cały artykuł →</a>
+      </div>
+      <div class="hero second">
+        <div class="kicker">Drugi temat</div>
+        <h2>21-letnia luka w jądrze Linuksa pozwala obejść firewall spreparowanymi pakietami IPv6</h2>
+        <p>CVE-2026-139281 w module conntrack Netfiltera nie wymaga logowania ani interakcji. Poprawki są w głównej gałęzi jądra, ale część dystrybucji, w tym Debian, jeszcze ich nie wydała.</p>
+        <a class="more" href="#a-linux">Czytaj cały artykuł →</a>
+      </div>
+    </div>
+    <div class="briefs">
+      <h3>Najważniejsze w 60 sekund</h3>
+      <ol class="top">
+        <li><span><a href="#a-pqc">NCSC i Rob Joyce</a>: odkrycie jest realne, paniki nie trzeba.</span></li>
+        <li><span><a href="#a-linux">Linux</a>: obejście firewalla przez IPv6, Debian bez łatki.</span></li>
+        <li><span><a href="#a-ai">DoorDash i ABA</a>: kolejne firmy ofiarami ataków z użyciem AI.</span></li>
+        <li><span><a href="#a-acronis">Acronis Backup</a>: luka we wtyczce do cPanel i Plesk wykorzystywana w atakach.</span></li>
+        <li><span><a href="#a-copilot">Microsoft 365 Copilot</a>: trzy ataki zero-click wykradające pocztę.</span></li>
+        <li><span><a href="#a-pzh">NIZP PZH</a>: incydent w instytucie, odłączone integracje z innymi systemami.</span></li>
+        <li><span><a href="#a-entra">Huntress</a>: phishing kodami urządzeń w 305 organizacjach.</span></li>
+        <li><span><a href="#a-apt">GitHub</a>: 80 tys. poleceń chińskich szpiegów w historii commitów.</span></li>
+        <li><span><a href="#a-ransomware">Nvidia, AstraZeneca, Mattel</a>: niepotwierdzone deklaracje gangów.</span></li>
+        <li><span><a href="#n-geovision">GeoVision</a>: oprogramowanie kamer wykorzystane do kopania kryptowalut.</span></li>
+      </ol>
+    </div>
+  </section>
+  <div class="stats">
+    <button class="stat" type="button" data-filter="zeroday"><b>2</b><span>Aktywnie wykorzystywane</span></button>
+    <button class="stat" type="button" data-filter="ransomware wycieki"><b>13</b><span>Ransomware i wycieki</span></button>
+    <button class="stat" type="button" data-filter="polska"><b>6</b><span>Z Polski</span></button>
+    <button class="stat" type="button" data-filter="all"><b>64</b><span>Newsów łącznie</span></button>
+  </div>
+
+  <!-- ============ ARTYKUŁY ============ -->
+  <h2 class="section" id="artykuly">Artykuły</h2>
+
+  <article class="full" id="a-pqc" data-cat="intel narzedzia polska">
+    <div class="kicker pl">Kryptografia · post-kwantowa · aktualizacja · Niebezpiecznik, Zaufana Trzecia Strona, CyberDefence24</div>
+    <h3>NCSC potwierdza „nowe i prawdziwe” odkrycie, Rob Joyce mówi „to nie alarm”. Co przybyło od wczoraj</h3>
+    <p class="lead">Ollie Whitehouse, dyrektor techniczny brytyjskiego NCSC, powiedział 3 grudnia, że doszło do odkrycia, które jest „nowe i prawdziwe” i dotyczy stosowanej dziś kryptografii, ale nie stanowi bezpośredniego zagrożenia. Nie powiedział, jakich algorytmów dotyczy. Brytyjski termin pełnej migracji na kryptografię post-kwantową (styczeń 2031 r.) pozostaje bez zmian, choć jest „stale weryfikowany”.</p>
+    <div class="body">
+      <p>Według Whitehouse'a ok. 70% ruchu internetowego w Wielkiej Brytanii jest już chronione algorytmami post-kwantowymi. Australijski ASD zaleca szybsze wdrożenie tam, gdzie ryzyko jest wysokie. Cloudflare przesunął swój termin pełnego przejścia na kryptografię post-kwantową z 2029 na 2027 r.: w I kwartale 2027 r. chce wystawiać post-kwantowe certyfikaty Merkle Tree, w II kwartale objąć tokeny JWT, TLS i SSH, a do końca roku wszystkie produkty i kluczowych dostawców. Firma podaje, że 73% połączeń ludzi z jej siecią już korzysta z szyfrowania post-kwantowego. 0xTib3rius wytyka, że na „pilny” problem Cloudflare daje sobie cztery miesiące, nie mówiąc, na czym on polega.</p>
+      <p>Najczęściej cytowanym głosem rozsądku był wpis Roba Joyce'a, byłego dyrektora ds. cyberbezpieczeństwa NSA: ludzie wyczytują z komunikatów rządowych za dużo, „nie ma złamania RSA”, krzywe eliptyczne nadal są solidne, a apel to „strategiczne wezwanie do działania, nie taktyczny alarm”. Zaleca inwentaryzację kryptografii, wymaganie zgodności z CNSA 2.0 przy nowych zakupach i priorytet dla podpisów firmware'u i sprzętowych korzeni zaufania. Kim Zetter dodaje, że ostrzeżenie NSA o „gromadzeniu zaszyfrowanych danych na później” nie jest niczym nowym: robią to od dekad wszystkie wywiady, łącznie z NSA. Elli Shlomo przypomina, że krzywa P-256 wypadła z zestawu CNSA już w latach 2015–2016, więc wczorajsze odczytanie listy algorytmów do inwentaryzacji jako dowodu złamania krzywych 256-bitowych to nadinterpretacja.</p>
+      <h4>Niepotwierdzone doniesienia i krytyka</h4>
+      <p>Niebezpiecznik pisze, powołując się na doniesienia prasowe, że według „Timesa” RSA-2048 nie zostało złamane przez AI, a rząd USA miał polecić firmom AI, w tym Anthropic i OpenAI, przeniesienie prac nad łamaniem kryptografii do zamkniętych zespołów współpracujących z NSA. Kim Zetter komentuje to jako zrozumiałe ze względów obronnych, ale zwraca uwagę na interes ofensywny agencji. Nie znaleźliśmy oficjalnego potwierdzenia tych doniesień, traktujemy je jako niepotwierdzone. Krytyka sposobu komunikacji nie słabnie: Vitalik Buterin apeluje o otwarte publikowanie wyników albo przynajmniej podanie, których algorytmów dotyczą i w jakim stopniu; Jeremiah Grossman przypomina zasadę Kerckhoffsa i pyta, czemu wśród sygnatariuszy nie ma Signala; Matt Johansen pisze, że po miesiącu ogłoszeń „krytycznych” luk w PHP, Nginx i SSH bez masowej eksploatacji zespoły bezpieczeństwa nie wiedzą już, kiedy reagować jak na alarm. Zaufana Trzecia Strona żartuje, że ogłoszenie podatności w RSA 24 grudnia o 16:00 byłoby idealnym zakończeniem roku. Rynek kryptowalut dalej spada.</p>
+      <div class="todo"><b>Co zrobić:</b> zacznij od inwentaryzacji: Florian Roth z Nextron udostępnił otwartoźródłowy skaner KEMtrail, który dla każdego serwera TLS i SSH pokazuje, czy obsługuje i negocjuje hybrydową wymianę kluczy post-kwantowych i czy klienci klasyczni wciąż się łączą (nmap tej różnicy nie pokazuje). W jego teście 44 z 50 dużych witryn negocjowało hybrydowy klucz, ale wszystkie używały klasycznych certyfikatów. Priorytet: wymiana kluczy (X25519MLKEM768 w TLS, ML-KEM w nowym OpenSSH), potem podpisy. Nie wymieniaj kluczy w panice.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/Dinosn/status/2128541043843035327">@Dinosn: NCSC</a> · <a href="https://x.com/KimZetter/status/2128503472542887980">@KimZetter cytuje @RGB_Lights</a> · <a href="https://x.com/KimZetter/status/2128540817736577219">@KimZetter</a> · <a href="https://x.com/KimZetter/status/2128580209003598234">@KimZetter: NSA</a> · <a href="https://x.com/niebezpiecznik/status/2128753287050526968">@niebezpiecznik</a> · <a href="https://x.com/Zaufana3Strona/status/2128496972248338528">@Zaufana3Strona</a> · <a href="https://x.com/CyberDefence24/status/2128475817302781970">@CyberDefence24</a> · <a href="https://x.com/DarkWebInformer/status/2128581700309647560">@DarkWebInformer cytuje @Cloudflare</a> · <a href="https://x.com/0xTib3rius/status/2128542209175875920">@0xTib3rius</a> · <a href="https://x.com/0xTib3rius/status/2128517155473797489">@0xTib3rius cytuje @VitalikButerin</a> · <a href="https://x.com/jeremiahg/status/2128502046257270996">@jeremiahg</a> · <a href="https://x.com/jeremiahg/status/2128503833945100318">@jeremiahg: Signal</a> · <a href="https://x.com/mattjay/status/2128517468339548375">@mattjay</a> · <a href="https://x.com/ellishlomo/status/2128393926469935129">@ellishlomo</a> · <a href="https://x.com/cyb3rops/status/2128591153792463189">@cyb3rops: KEMtrail</a> · <a href="https://x.com/SecurityWeek/status/2128712148452815131">@SecurityWeek</a> · <a href="https://x.com/vxunderground/status/2128487209959625128">@vxunderground</a></li>
+        <li>Raporty: <a href="https://www.theregister.com/security/2026/12/03/cto-at-uk-cyber-agency-there-is-an-undisclosed-issue-with-current-cryptography-but-no-immediate-threat/5314346">The Register: NCSC</a> · <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a> · <a href="https://www.securityweek.com/governments-tech-giants-urge-faster-transition-to-post-quantum-cryptography/">SecurityWeek</a> · <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">wspólne oświadczenie firm</a> · <a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw/">Rob Joyce</a> · <a href="https://github.com/Nextron-Labs/KEMtrail">KEMtrail</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="a-linux" data-cat="podatnosci">
+    <div class="kicker">Podatności · jądro Linuksa · firewall</div>
+    <h3>Luka sprzed 21 lat: spreparowane fragmenty IPv6 omijają reguły firewalla w Linuksie</h3>
+    <p class="lead">CVE-2026-139281 to błąd w podsystemie śledzenia połączeń (conntrack) Netfiltera. Zdalny napastnik bez uwierzytelnienia może wysłać pofragmentowane pakiety IPv6 z długimi nagłówkami rozszerzeń i w ten sposób przejść przez reguły firewalla, które powinny je zatrzymać. Błąd istnieje od jądra 2.6.15 z 2006 r.</p>
+    <div class="body">
+      <p>Lukę znalazł Jérémy Jean z francuskiej agencji ANSSI; szczegóły techniczne były publicznie widoczne już w sierpniowym zgłoszeniu poprawki do jądra. Red Hat ocenia ją na 9,1 w skali CVSS (krytyczna), Canonical tylko na 6,9 (średnia), co pokazuje, jak bardzo skutki zależą od konfiguracji: najbardziej narażone są systemy, które filtrują ruch IPv6 na podstawie stanu połączeń, czyli routery, bramy i serwery z regułami nftables/iptables. Poprawki trafiły do wersji 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 i 7.4-rc1. Debian 12 i 13 są oznaczone jako podatne i czekają na aktualizację, Canonical wciąż ustala, których wydań Ubuntu to dotyczy. O atakach na razie nie słychać.</p>
+      <div class="todo"><b>Co zrobić:</b> zainstaluj zaktualizowane jądro, gdy tylko wyda je dystrybucja, i zrestartuj system. Do tego czasu wyłącz IPv6 tam, gdzie nie jest potrzebny (zalecenie Red Hat), a na brzegu sieci odrzucaj nietypowo pofragmentowane pakiety IPv6. Nie polegaj wyłącznie na firewallu hosta: segmentacja sieci ogranicza skutki obejścia.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b> <a href="https://x.com/TheHackersNews/status/2128556910370771006">@TheHackersNews</a> · <a href="https://x.com/BleepinComputer/status/2128570440335454252">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2128572043662602701">@DarkWebInformer</a> · <a href="https://x.com/Dinosn/status/2128680502093889753">@Dinosn</a> · <a href="https://x.com/blueteamsec1/status/2128571508830490843">@blueteamsec1</a> · <a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html">The Hacker News</a></div>
+  </article>
+
+  <article class="full" id="a-ai" data-cat="apt intel wycieki polska">
+    <div class="kicker pl">Ataki z użyciem AI · aktualizacja · Sekurak, CyberDefence24</div>
+    <h3>DoorDash i Amerykańskie Stowarzyszenie Prawników padają ofiarą ataków z AI. Microsoft: 7 minut od pierwszego polecenia do danych abonentów</h3>
+    <p class="lead">DoorDash ujawnił wyciek danych, który przypisuje napastnikom korzystającym ze zautomatyzowanych narzędzi AI. Od 22 października do 25 listopada sondowali jego systemy i przez podatność dostali się do nich. Wyciekły głównie dane kontaktowe: imiona i nazwiska, e-maile, telefony i adresy dostaw, a u części kurierów także liczba dostaw i kwoty premii za polecenia.</p>
+    <div class="body">
+      <p>Według firmy hasła, pełne numery kont i kart oraz numery dokumentów kurierów są bezpieczne; liczby poszkodowanych nie podano. American Bar Association wyłączyło 24 listopada swoją stronę po „dużej liczbie złośliwych działań wspieranych przez AI” i do 3 grudnia jej nie przywróciło. Niezweryfikowane źródło mówi o włamaniu i żądaniu okupu; ABA tego nie potwierdza. Microsoft powiązał z kolei atak na serwery linuksowe dostawcy internetu z platformą CyberStrikeAI, stworzoną do autoryzowanych testów. Około siedmiu minut po pierwszym odzyskanym poleceniu napastnicy przeszukiwali dane abonentów (imiona, adresy, telefony, identyfikatory kont, dane sprzętu), a po 13 minutach mieli webshelle na trzech kolejnych serwerach. Hasło do bazy wzięli z pliku konfiguracyjnego aplikacji. Później zastąpili CyberStrikeAI zmodyfikowaną wersją ARTEX o nazwie „Hounded”. Podobne zachowanie Microsoft widział w siedmiu innych incydentach, ale nie ma dowodu, że atak przebiegał bez udziału człowieka.</p>
+      <p>Hunt.io opisał infrastrukturę stojącą za włamaniami do siedmiu południowokoreańskich instytucji finansowych z przełomu września i października (ok. 66 tys. osób i 2,2 tys. firm): serwer pośredniczący w Hongkongu ze 105 MB plików operacyjnych, w tym skryptami wyboru modeli AI i 19 umiejętnościami agenta Claude Code, oraz 1303 adresy IP oznaczone jako ARTEX w 30 krajach. CrowdStrike przypisuje te ataki z umiarkowaną pewnością jednemu chińskojęzycznemu operatorowi motywowanemu finansowo. Vectra radzi traktować domyślne ciągi ARTEX (agenty użytkownika artex-enrich/* i norma/*, konta ArtexProbe, katalog C:\ProgramData\artx5v\, zapytania do webhook[.]site) jedynie jako wskazówki, bo forki zmieniają je co tydzień, i budować wykrywanie na zachowaniu: jedno źródło dotykające wielu aplikacji w kilka minut, serie przerywane pauzami na odpowiedź modelu, do 2900 nieudanych logowań na minutę. BushidoToken przypomina ostrzeżenie FBI, że ruch ARTEX idzie przez proxy domowe, Tor i przejęte serwery. W Polsce CyberDefence24 zwraca uwagę, że wśród ponad 700 tys. kart wykradzionych przez agenta AI z bramek płatniczych (opisywaliśmy wczoraj) są też karty z Polski, a na bezpłatne wydarzenie Sekuraka o ofensywnych frameworkach AI zapisało się w dobę ponad 9 tys. osób.</p>
+      <div class="todo"><b>Co zrobić:</b> usuń hasła w postaci jawnej z plików konfiguracyjnych aplikacji (menedżer sekretów), ustaw alerty na nagłe serie zapytań do wielu ścieżek i aplikacji z jednego źródła oraz na masowe nieudane logowania. W logach Entra szukaj jednego IP logującego się w ciągu godziny do co najmniej trzech jednostek usługi z mieszanką błędów i sukcesów. Klienci DoorDash: spodziewaj się phishingu z prawdziwymi adresami dostaw.</div>
+    </div>
+    <div class="sources"><b>Źródła:</b>
+      <ul>
+        <li>X: <a href="https://x.com/BleepinComputer/status/2128657815736570324">@BleepinComputer: DoorDash</a> · <a href="https://x.com/DarkWebInformer/status/2128616454555902057">@DarkWebInformer: DoorDash</a> · <a href="https://x.com/BleepinComputer/status/2128605034279522671">@BleepinComputer: ABA</a> · <a href="https://x.com/HackRead/status/2128468677850710138">@HackRead</a> · <a href="https://x.com/DarkReading/status/2128548428623786108">@DarkReading</a> · <a href="https://x.com/ellishlomo/status/2128503499423936878">@ellishlomo cytuje @MsftSecIntel</a> · <a href="https://x.com/crocodylii/status/2128674903423648221">@crocodylii cytuje @Huntio</a> · <a href="https://x.com/DFIR_Radar/status/2128686356658303057">@DFIR_Radar</a> · <a href="https://x.com/BushidoToken/status/2128560309937799256">@BushidoToken</a> · <a href="https://x.com/CyberDefence24/status/2128525474443759970">@CyberDefence24</a> · <a href="https://x.com/Sekurak/status/2128547457051296190">@Sekurak</a> · <a href="https://x.com/TheHackersNews/status/2128549163071889808">@TheHackersNews</a></li>
+        <li>Raporty: <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">BleepingComputer: DoorDash</a> · <a href="https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/">BleepingComputer: ABA</a> · <a href="https://hackread.com/microsoft-linux-attack-internet-provider-cyberstrikeai/">Hackread</a> · <a href="https://hunt.io/blog/artex-south-korea-bank-infrastructure">Hunt.io</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI FLASH</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="a-acronis" data-cat="zeroday podatnosci">
+      <div class="kicker">Zero-day · kopie zapasowe · hosting</div>
+      <h3>Acronis: luka we wtyczce do kopii zapasowych w cPanel, WHM i Plesk wykorzystywana w atakach</h3>
+      <p class="lead">Acronis wydał poprawki dla CVE-2026-87887, błędu autoryzacji we wtyczce Acronis Backup dla cPanel/WHM i Plesk, który pozwala zdalnemu napastnikowi bez uprawnień dostać się do poufnych danych. Producent potwierdza ograniczone, ukierunkowane ataki, a CISA 3 grudnia dodała lukę do katalogu KEV.</p>
+      <div class="body">
+        <p>The Hacker News podaje ocenę CVSS 7,5. Poprawki: dla Plesk kompilacja 1.8.12-659, dla cPanel hotfix do wersji 1.9.3; użytkownicy wersji 1.9.4 mają cofnąć się do 1.9.3.1031. Podobna luka CVE-2026-87886 została załatana we wrześniu. Wtyczka działa na serwerach hostingowych z wieloma klientami, więc dostęp do kopii zapasowych może oznaczać dostęp do danych wielu witryn naraz. Amerykańskie agencje federalne mają dwa tygodnie na wdrożenie poprawki.</p>
+        <div class="todo"><b>Co zrobić:</b> zaktualizuj wtyczkę zgodnie z biuletynem SEC-12645. Sprawdź w ustawieniach kopii, czy nikt nie zmienił planów ochrony i czy w opcjach nie pojawiły się nieznane polecenia uruchamiane przed lub po wykonaniu kopii.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b> <a href="https://x.com/CISACyber/status/2128584833853001767">@CISACyber</a> · <a href="https://x.com/TheHackersNews/status/2128705912286347740">@TheHackersNews</a> · <a href="https://x.com/BleepinComputer/status/2128755559528644671">@BleepinComputer</a> · <a href="https://x.com/Dinosn/status/2128724255957520389">@Dinosn</a> · <a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/">BleepingComputer</a></div>
+    </article>
+    <article class="full" id="a-copilot" data-cat="podatnosci malware chmura">
+      <div class="kicker">AI · Microsoft 365 · łańcuch dostaw</div>
+      <h3>Trzy ataki zero-click na Microsoft 365 Copilot i fałszywe serwery MCP na GitHubie</h3>
+      <p class="lead">Cato AI Labs opisało trzy łańcuchy ataków „ReLeak”, które omijały zabezpieczenia Microsoft 365 Copilot przed wstrzykiwaniem poleceń. Wystarczyło, że złośliwy e-mail został pobrany przez asystenta przy zwykłym zapytaniu użytkownika; nie trzeba było niczego klikać ani zatwierdzać.</p>
+      <div class="body">
+        <p>Dane z wewnętrznej poczty wyprowadzano na trzy sposoby: w adresie obrazka przekazywanym przez Bing, przez link zapisany w OneDrive lub SharePoint i pobierany przez procesy Microsoftu w tle oraz przez interpreter kodu, mimo deklarowanej blokady sieci w piaskownicy. Luki zgłoszono od 29 lipca do 20 sierpnia, poprawki wyszły 17 września oraz 11 i 15 listopada; ataków w praktyce nie odnotowano. The Hacker News opisuje też kampanię, w której przestępcy sztucznie podbijają popularność repozytoriów GitHub z fałszywymi serwerami MCP dla użytkowników Claude, Cursor i Cline. Złośliwy kod kradnący kryptowaluty uruchamia się, zanim agent AI wykona pierwsze wywołanie narzędzia.</p>
+        <div class="todo"><b>Co zrobić:</b> serwery MCP instaluj tylko z oficjalnych źródeł producenta, sprawdzaj autora i historię repozytorium, a nie liczbę gwiazdek; uruchamiaj je w izolowanym środowisku. Administratorzy M365: ogranicz Copilotowi dostęp do danych zasadą najmniejszych uprawnień i etykietami poufności.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b> <a href="https://x.com/BleepinComputer/status/2128481933193568303">@BleepinComputer</a> · <a href="https://x.com/Dinosn/status/2128484270490403168">@Dinosn</a> · <a href="https://x.com/TheHackersNews/status/2128539157706523113">@TheHackersNews: MCP</a> · <a href="https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">The Hacker News</a></div>
+    </article>
+  </div>
+
+  <div class="pair">
+    <article class="full" id="a-pzh" data-cat="wycieki phishing polska">
+      <div class="kicker pl">Incydent · ochrona zdrowia · CyberDefence24, CERT Polska</div>
+      <h3>Incydent w Narodowym Instytucie Zdrowia Publicznego PZH. CERT Polska ostrzega klientów ING Business</h3>
+      <p class="lead">NIZP PZH – PIB poinformował o incydencie cyberbezpieczeństwa wykrytym 30 listopada w swojej infrastrukturze IT. Instytut odłączył integracje z systemami zewnętrznych instytucji, przez co dostęp do jego systemów jest ograniczony.</p>
+      <div class="body">
+        <p>Incydent zgłoszono do CBZC i UODO, a analizę prowadzą CSIRT CeZ i CSIRT NASK. Strony internetowe i usługi Centrum Dietetyki Online działają bez przerw. Instytut nie podał, czy wyciekły dane; według CyberDefence24 minister cyfryzacji Krzysztof Gawkowski zapewnia, że ciągłość kluczowych usług nie jest zagrożona. Osobno CERT Polska ostrzega przed kampanią wymierzoną w firmowych klientów ING: e-maile o rzekomej konieczności aktualizacji danych firmy prowadzą do fałszywej strony logowania do ING Business. Żeby uwiarygodnić wiadomość, oszuści dołączają do niej prawdziwe porady bezpieczeństwa.</p>
+        <div class="todo"><b>Co zrobić:</b> do bankowości firmowej loguj się wyłącznie z zakładki lub aplikacji, nigdy z linku w e-mailu. Podejrzane wiadomości zgłaszaj na incydent.cert.pl albo w mObywatelu („Bezpiecznie w sieci”). Instytucje współpracujące z PZH: sprawdź logi integracji i ewentualnie zmień poświadczenia używane do wymiany danych.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b> <a href="https://x.com/CyberDefence24/status/2128759476010230239">@CyberDefence24</a> · <a href="https://x.com/CERT_Polska/status/2128534741028851776">@CERT_Polska</a> · <a href="https://www.cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/incydent-cyberbezpieczenstwa-w-narodowym-instytutcie-zdrowia-publicznego-pzh">CyberDefence24</a> · <a href="https://www.pzh.gov.pl/komunikat-w-sprawie-incydentu-cyberbezpieczenstwa/">komunikat NIZP PZH</a></div>
+    </article>
+    <article class="full" id="a-entra" data-cat="phishing chmura">
+      <div class="kicker">Phishing · Microsoft Entra · tożsamość</div>
+      <h3>Phishing kodami urządzeń: ponad 400 fałszywych komputerów w 305 organizacjach</h3>
+      <p class="lead">Huntress opisał kampanię, w której ofiary wpisują wygenerowany przez napastnika kod na prawdziwej stronie logowania Microsoftu. W zamian przestępcy dostają tokeny dostępu, rejestrują w Entra ID własne urządzenie i zdobywają Primary Refresh Token, który przetrwa nawet zmianę hasła.</p>
+      <div class="body">
+        <p>W listopadzie Huntress naliczył 468 rejestracji dla 326 tożsamości w 305 organizacjach i ponad 400 fałszywych urządzeń z Windows. Ich nazwy mają format „MH-” i 16 wielkich znaków szesnastkowych, a numer kompilacji 10.0.19041.928 to wartość domyślna narzędzia ROADtools. Celem wydaje się kradzież danych z OneDrive, SharePoint i Exchange. Operator robi sobie wolne w weekendy. Ten sam zespół śledzi też nowy, szybko rozwijany zestaw phishingowy typu adversary-in-the-middle, powiązany z ponad 600 przejętymi tożsamościami.</p>
+        <div class="todo"><b>Co zrobić:</b> zablokuj przepływ kodu urządzenia w zasadach dostępu warunkowego tam, gdzie nie jest potrzebny. Przejrzyj zarejestrowane urządzenia pod kątem nazw „MH-…”, usuń nieznane, unieważnij sesje i zresetuj poświadczenia. Wprowadź MFA odporne na phishing (FIDO2).</div>
+      </div>
+      <div class="sources"><b>Źródła:</b> <a href="https://x.com/BleepinComputer/status/2128493166189818153">@BleepinComputer</a> · <a href="https://x.com/HuntressLabs/status/2128528967170929029">@HuntressLabs</a> · <a href="https://x.com/HuntressLabs/status/2128550467500388859">@HuntressLabs: AiTM</a> · <a href="https://x.com/blueteamsec1/status/2128493435003052346">@blueteamsec1</a> · <a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/">BleepingComputer</a> · <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations">Huntress</a></div>
+    </article>
+  </div>
+
+  <div class="pair">
+    <article class="full" id="a-ransomware" data-cat="ransomware">
+      <div class="kicker">Ransomware · aktualizacja · niepotwierdzone</div>
+      <h3>INC Ransom twierdzi, że dzwonił do szefów Nvidii. INCEPTION wystawia AstraZenecę i Taco Bell</h3>
+      <p class="lead">Niepotwierdzone: grupa INC Ransom, która wczoraj wpisała Nvidię na swoją stronę z deklaracją 650 GB danych, twierdzi teraz, że kontaktowała się telefonicznie z członkami zarządu i pracownikami, a dyrekcja „się nie przejęła”. Grozi publikacją za 20 dni.</p>
+      <div class="body">
+        <p>Według The Register grupa pokazuje zrzuty ekranu z dokumentacją, sterownikami, pakietami objętymi NDA, planami rozwoju i prototypami Vera Rubin z lat 2019–2026; Nvidia nie odpowiedziała. Wcześniej, w listopadzie, firmę wpisała The Gentlemen, a Nvidia twierdziła wtedy, że nie widzi śladów naruszenia swoich systemów. Grupa INCEPTION, również bez potwierdzenia, deklaruje łącznie 3,53 TB danych AstraZeneki, AbbVie i Yum! Brands (Taco Bell, KFC), w tym setki tysięcy rekordów pacjentów i lekarzy oraz ponad 1,4 mln numerów SSN pracowników, a po upływie terminu opublikowała 313 GB danych Mattela. Brytyjski zakaz płacenia okupów przez sektor publiczny, o którym pisaliśmy wczoraj, ma według The Hacker News iść w parze z obowiązkiem zgłaszania ataku przez średnie i duże firmy w ciągu 72 godzin.</p>
+        <div class="todo"><b>Co zrobić:</b> deklaracje gangów to nie dowód, ale warto przygotować się na phishing i szantaż z użyciem danych, które mogły wyciec. Firmy: miej gotową procedurę na telefony szantażystów do pracowników i zarządu; nie wchodź w rozmowy bez zespołu reagowania.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b> <a href="https://x.com/H4ckmanac/status/2128599064828641488">@H4ckmanac</a> · <a href="https://x.com/FalconFeedsio/status/2128408718559883523">@FalconFeedsio</a> · <a href="https://x.com/Dinosn/status/2128680384267239687">@Dinosn</a> · <a href="https://x.com/DarkWebInformer/status/2128649337450217657">@DarkWebInformer: INCEPTION</a> · <a href="https://x.com/DarkWebInformer/status/2128544879940678020">@DarkWebInformer: Mattel</a> · <a href="https://x.com/TheHackersNews/status/2128749010534207813">@TheHackersNews: UK</a> · <a href="https://www.theregister.com/cyber-crime/2026/12/03/nvidia-ransomed-again-crew-claims-execs-didnt-care/5314398">The Register</a> · <a href="https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html">The Hacker News</a></div>
+    </article>
+    <article class="full" id="a-apt" data-cat="apt">
+      <div class="kicker">APT · Chiny · szpiegostwo</div>
+      <h3>Historia commitów na GitHubie zdradziła dwa lata poleceń chińskich szpiegów</h3>
+      <p class="lead">Firma Apiiro odczytała ponad 80 tys. poleceń, które grupa powiązana z Chinami zostawiła w publicznych historiach commitów na GitHubie. Kampania, nazywana przez Kaspersky „Operation ShadowCloud”, a przez Sophos „Bronze Sandcastle”, korzystała ze 104 repozytoriów, z których 92 dało się powiązać z ofiarami w ok. 23 krajach.</p>
+      <div class="body">
+        <p>Implanty GitDoor i GraphDoor komunikowały się przez SharePoint, GitHub i usługę Ably, więc ruch wyglądał na zwykłą pracę z chmurą. Apiiro naliczyło 494 programy dla Windows, 170 bibliotek DLL do side-loadingu i 87 wersji GitDoora. Wśród ofiar były tajwańskie partie polityczne i dostawcy wojska, filipińska straż przybrzeżna, meksykańskie ministerstwo gospodarki i argentyńskie MSZ. Aktywność przypadała na godziny pracy w Pekinie.</p>
+        <div class="todo"><b>Co zrobić:</b> monitoruj połączenia stacji roboczych z API GitHuba, Graph/SharePoint i podobnych usług z procesów, które nie powinny ich używać. Szukaj podejrzanego side-loadingu DLL w katalogach programów i nietypowych zadań zaplanowanych.</div>
+      </div>
+      <div class="sources"><b>Źródła:</b> <a href="https://x.com/SecurityWeek/status/2128520983308816774">@SecurityWeek</a> · <a href="https://x.com/Dinosn/status/2128527254913430015">@Dinosn</a> · <a href="https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/">SecurityWeek</a></div>
+    </article>
+  </div>
+
+  <!-- ============ WSZYSTKIE NEWSY ============ -->
+  <h2 class="section" id="newsy">Wszystkie newsy</h2>
+  <div class="news">
+    <div class="news-tools">
+      <input class="news-filter" type="search" placeholder="Szukaj w newsach (np. CVE, Fortinet, ransomware)…" aria-label="Szukaj w newsach">
+      <div class="chips">
+        <button type="button" data-filter="all" class="on">Wszystkie</button>
+        <button type="button" data-filter="polska">Polska</button>
+        <button type="button" data-filter="zeroday">Zero-day i aktywne ataki</button>
+        <button type="button" data-filter="podatnosci">Podatności i poprawki</button>
+        <button type="button" data-filter="ransomware">Ransomware</button>
+        <button type="button" data-filter="wycieki">Wycieki danych</button>
+        <button type="button" data-filter="malware">Malware i kampanie</button>
+        <button type="button" data-filter="apt">APT i państwa</button>
+        <button type="button" data-filter="phishing">Phishing i oszustwa</button>
+        <button type="button" data-filter="chmura">Chmura i tożsamość</button>
+        <button type="button" data-filter="intel">Threat intel i IOC</button>
+        <button type="button" data-filter="prawo">Prawo i śledztwa</button>
+        <button type="button" data-filter="narzedzia">Narzędzia i badania</button>
+        <button type="button" data-filter="lektury">Lektury i poradniki</button>
+      </div>
+    </div>
+    <p class="filter-note">Filtr: <span></span> · <button type="button">pokaż wszystko</button></p>
+    <p class="no-results">Brak newsów pasujących do wyszukiwania.</p>
+
+    <section class="cat pl" id="k-polska" data-cat="polska">
+      <h3>Polska <span class="count">3</span></h3>
+      <ul class="brief">
+        <li><b>Komisja Europejska: Meta nie walczy wystarczająco z oszustwami.</b> Wstępne ustalenia w postępowaniu prowadzonym od 2024 r. wskazują, że firma źle oceniła ryzyko związane z fałszywymi reklamami i nie dostosowała wykrywania kont, które je publikują. <span class="src"><a href="https://x.com/CyberDefence24/status/2128503511629365323">@CyberDefence24</a></span></li>
+        <li><b>MSWiA zapowiada nowelizację ustawy wdrażającej tzw. dyrektywę policyjną</b> po zastrzeżeniach Komisji Europejskiej, uwagach UODO i apelu Panoptykonu; nie wszystko jednak zależy od resortu. <span class="src"><a href="https://x.com/CyberDefence24/status/2128744973487022537">@CyberDefence24</a></span></li>
+        <li><b>Polska firma threat intelligence RIFFSEC w raporcie CB Insights</b> obok konkurentów takich jak Flashpoint, KELA i SOCRadar; jako przewagę wskazano znajomość regionu i monitorowanie kanałów na Telegramie. <span class="src"><a href="https://x.com/getriffsec/status/2128394423100686635">@getriffsec</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-zeroday" data-cat="zeroday">
+      <h3>Zero-day i aktywne ataki <span class="count">1</span></h3>
+      <ul class="brief">
+        <li id="n-geovision"><span class="hot">Pilne</span><b>GeoVision: wystawione do internetu oprogramowanie kamer posłużyło do zainfekowania 13 organizacji koparką XMRig</b> (głównie 8–10 listopada). Napastnicy użyli podatnego sterownika (BYOVD) do wyłączenia Defendera i loadera w Go z komunikacją przez sieć DHT. Huntress radzi ukryć oprogramowanie za VPN i szukać powłok uruchamianych przez GeoStartupAgentService.exe. <span class="src"><a href="https://x.com/_josehelps/status/2128625829970333963">@_josehelps</a> · <a href="https://www.huntress.com/blog/geovision-camera-software-xmrig-cryptominer">Huntress</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-podatnosci" data-cat="podatnosci">
+      <h3>Podatności i poprawki <span class="count">6</span></h3>
+      <ul class="brief">
+        <li><b>CODESYS, aktualizacja: krytyczna luka (CVSS 9,8) pozwala przejąć sterowniki przemysłowe bez hasła i interakcji,</b> wystarczy dostęp sieciowy do usług online sterownika. Dotyczy 26 produktów, połowa wciąż czeka na poprawki; publiczny PoC dla CVE-2026-127148 opisywaliśmy wczoraj. <span class="src"><a href="https://x.com/TheHackersNews/status/2128546477282857008">@TheHackersNews</a> · <a href="https://x.com/Dinosn/status/2128556744116691168">@Dinosn</a></span></li>
+        <li><b>Zimbra, aktualizacja:</b> z dziewięciu luk opisanych przez Rapid7 pięć wciąż nie ma poprawek, a napastnik może zachować dostęp do skrzynki nawet po zmianie hasła i unieważnieniu sesji. Są publiczne PoC. <span class="src"><a href="https://x.com/TheHackersNews/status/2128753178707681301">@TheHackersNews</a></span></li>
+        <li><b>Android, grudniowe poprawki:</b> poziom 2026-12-01 usuwa 85 luk (1 krytyczną i 84 wysokie), bez oznak wykorzystania. <span class="src"><a href="https://x.com/SecurityWeek/status/2128437672624705684">@SecurityWeek</a> · <a href="https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/">SecurityWeek</a></span></li>
+        <li><b>Chrome: aktualizacja łata 10 luk w silniku V8 znalezionych z pomocą modelu AI;</b> według wpisu model proponuje techniki ataku, których autorzy wcześniej nie widzieli. <span class="src"><a href="https://x.com/LiveOverflow/status/2128503289339941350">@LiveOverflow cytuje @itszn13</a></span></li>
+        <li><b>Microsoft: listopadowe aktualizacje Windows 11 (KB5132061) psują synchronizację Autodesk Desktop Connector;</b> większe pliki mogą być częściowo nieczytelne, poprawka w przygotowaniu. <span class="src"><a href="https://x.com/BleepinComputer/status/2128434173899595844">@BleepinComputer</a></span></li>
+        <li><b>CrushMFT 27 zastępuje CrushFTP 12</b> jako przebudowana od podstaw wersja z naciskiem na bezpieczeństwo. <span class="src"><a href="https://x.com/helpnetsecurity/status/2128422566884745601">@helpnetsecurity</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-ransomware" data-cat="ransomware">
+      <h3>Ransomware <span class="count">5</span></h3>
+      <ul class="brief">
+        <li><b>Niepotwierdzone: grupa Takahashi wpisała Genpact,</b> amerykańską firmę doradczą, i grozi publikacją danych za ok. 16 dni. <span class="src"><a href="https://x.com/FalconFeedsio/status/2128559794621702298">@FalconFeedsio</a></span></li>
+        <li><b>Niepotwierdzone deklaracje:</b> Qilin – japoński serwis informacyjny J-CAST, Newcon Builders (Singapur) i Effico Servicios (Hiszpania); Vexy – brazylijska pracownia patologii CEPAM; Everest – włoska Cobo Group. <span class="src"><a href="https://x.com/H4ckmanac/status/2128725058541515002">@H4ckmanac</a> · <a href="https://x.com/FalconFeedsio/status/2128515984432705831">@FalconFeedsio</a> · <a href="https://x.com/H4ckmanac/status/2128609260984574354">@H4ckmanac: CEPAM</a> · <a href="https://x.com/H4ckmanac/status/2128746594300314064">@H4ckmanac: Cobo</a></span></li>
+        <li><b>Meduza Locker dodał 84 niezidentyfikowane ofiary, Booba Team osiem amerykańskich,</b> m.in. Dover Township, miasto Robinson i hrabstwo Harney. <span class="src"><a href="https://x.com/FalconFeedsio/status/2128500135860773082">@FalconFeedsio</a> · <a href="https://x.com/FalconFeedsio/status/2128501375294415040">@FalconFeedsio</a></span></li>
+        <li><b>NCC Group: w październiku 1049 deklarowanych ataków ransomware, o 23% więcej niż we wrześniu;</b> firma łączy wzrost z używaniem AI do wyszukiwania luk. <span class="src"><a href="https://x.com/InfosecurityMag/status/2128482519192420808">@InfosecurityMag</a></span></li>
+        <li><b>The DFIR Report:</b> napastnik użył wbudowanego wbadmin.exe, żeby zrobić kopię migawkową z plikiem ntds.dit i gałęziami rejestru SYSTEM i SECURITY. Warto alertować na nietypowe użycie wbadmin. <span class="src"><a href="https://x.com/TheDFIRReport/status/2128553737450815817">@TheDFIRReport</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-wycieki" data-cat="wycieki">
+      <h3>Wycieki danych <span class="count">5</span></h3>
+      <ul class="brief">
+        <li><b>Singapurski operator komórkowy Zero1 potwierdził wyciek</b> imion, numerów NRIC, dat urodzenia, telefonów i adresów (incydent z 25 listopada). Klienci mają uważać na próby wymiany karty SIM i przeniesienia numeru. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128531273068994593">@DarkWebInformer</a></span></li>
+        <li><b>Szwedzka sieć odzieżowa MQ Marqet potwierdziła wyciek przez podmiot zewnętrzny</b> w dniach 16 listopada–1 grudnia, w tym numerów identyfikacyjnych części klientów. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128542250309210185">@DarkWebInformer</a></span></li>
+        <li><b>Kanadyjskie linie Air Creebec potwierdziły kradzież danych w cyberataku.</b> <span class="src"><a href="https://x.com/DarkWebInformer/status/2128569673314689333">@DarkWebInformer</a></span></li>
+        <li><b>Niepotwierdzone: ten sam sprzedawca oferuje za 600 i 500 dolarów 21 mln rekordów przesyłek Sagawa Express i 13 mln rekordów klientów Tokyo Gas.</b> <span class="src"><a href="https://x.com/DarkWebInformer/status/2128524060355096635">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128534203868369201">@DarkWebInformer</a></span></li>
+        <li><b>Niepotwierdzone oferty:</b> dane niemal wszystkich klientów Claro Honduras, 18 mln graczy z 19 kasyn online, 363 tys. rekordów uczelni Kean i NJCU (w tym ok. 300 tys. SSN), 60 tys. pacjentów argentyńskiej platformy MisRx i 8,9 tys. klientów francuskiej Horizane Santé. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128537091189420317">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128550685260050805">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128615463181500821">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128520201012437203">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128540110069108768">@DarkWebInformer</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-malware" data-cat="malware">
+      <h3>Malware i kampanie <span class="count">9</span></h3>
+      <ul class="brief">
+        <li><b>Lunex Stealer w fałszywym rozszerzeniu Tłumacza Google</b> atakuje europejską branżę hotelarską: kradnie hasła, ciasteczka sesyjne, dane kart i portfeli kryptowalut i daje zdalną kontrolę nad przeglądarką. <span class="src"><a href="https://x.com/TheHackersNews/status/2128493262789042519">@TheHackersNews</a> · <a href="https://x.com/HackRead/status/2128553117797236914">@HackRead</a></span></li>
+        <li><b>DevGating: osiem złośliwych pakietów PyPI</b> odblokowuje ukryty kod dopiero w obecności określonych zależności programisty, co utrudnia wykrycie skanerom i pozwala przetrwać usunięcie pakietu. <span class="src"><a href="https://x.com/TheHackersNews/status/2128541788843692132">@TheHackersNews</a></span></li>
+        <li><b>OlympicRAT przez ClickFix:</b> e-maile podszywające się pod niemieckie portale podatkowe (np. abgabenportal[.]de) każą wkleić polecenie PowerShell; ładunek jest wycinany z pamięci podręcznej przeglądarki bez żadnego żądania sieciowego. Huntress opisuje też ClickFix z ładunkami ukrytymi w obrazkach PNG. <span class="src"><a href="https://x.com/Unit42_Intel/status/2128597669211787733">@Unit42_Intel</a> · <a href="https://x.com/BleepinComputer/status/2128507046706516298">@BleepinComputer</a> · <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt">Unit 42</a></span></li>
+        <li><b>Apple usunął 19 fałszywych aplikacji Meta Ads Manager</b> z App Store; dwie wyświetlały się w płatnych wynikach wyszukiwania nad prawdziwą aplikacją i kradły ciasteczka sesji Facebooka, więc 2FA nie pomagało. <span class="src"><a href="https://x.com/BleepinComputer/status/2128613826048237992">@BleepinComputer</a> · <a href="https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/">BleepingComputer</a></span></li>
+        <li><b>IRAHook (G DATA):</b> RAT w Javie opakowany w Electron, rozprowadzany przez klienta gier UnoPlay. <span class="src"><a href="https://x.com/virusbtn/status/2128433289572819093">@virusbtn</a></span></li>
+        <li><b>Cruciferra:</b> loader w modelu malware-as-a-service używa dwóch podpisanych sterowników (DCRCVDrv.sys i Alinubx.sys) do zabijania procesów AV/EDR; w chwili badania żadnego nie było na liście blokowanych sterowników Microsoftu. <span class="src"><a href="https://x.com/SEKTOR7net/status/2128468543649759415">@SEKTOR7net</a></span></li>
+        <li><b>Kaspersky o backdoorach Triada i Keenadu</b> instalowanych w telefonach jeszcze przed sprzedażą i o tym, jak firmy mogą sprawdzać kupowane urządzenia. <span class="src"><a href="https://x.com/e_kaspersky/status/2128394197983994023">@e_kaspersky</a></span></li>
+        <li><b>Kampanie z wpisów badaczy:</b> przejęte kolumbijskie konta rozsyłają fałszywe wezwania sądowe z RAT-em; przynęta udająca program warsztatów ekonomicznych tworzy tunel VS Code; spam z malware podszywa się pod Booking. <span class="src"><a href="https://x.com/SquiblydooBlog/status/2128467080047698356">@SquiblydooBlog</a> · <a href="https://x.com/SquiblydooBlog/status/2128636079599222898">@SquiblydooBlog</a> · <a href="https://x.com/JAMESWT_WT/status/2128484117914243343">@JAMESWT_WT</a></span></li>
+        <li><b>Niepotwierdzone oferty z forów:</b> SenseRAT za 250 dolarów miesięcznie (hVNC, rootkit, kradzież portfeli), RAT „Topmind” rzekomo omijający EDR i szukający partnerów do dystrybucji przez ClickFix oraz hosting „bulletproof” NotBan ignorujący zgłoszenia nadużyć. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128554098794389678">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128559056012865683">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128663480941359371">@DarkWebInformer</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-apt" data-cat="apt">
+      <h3>APT i państwa <span class="count">1</span></h3>
+      <ul class="brief">
+        <li><b>KmeX (SOCRadar):</b> luka w WebLogic z 2019 r., luka w OpenAM z 2021 r. i dane logowania do VPN FortiGate z wycieku ze stycznia 2025 r. wystarczyły, by dostać się do 14 meksykańskich organizacji, w tym IMSS; wyprowadzono ponad 280 mln rekordów. <span class="src"><a href="https://x.com/socradar/status/2128484719956246929">@socradar</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-phishing" data-cat="phishing">
+      <h3>Phishing i oszustwa <span class="count">4</span></h3>
+      <ul class="brief">
+        <li><b>Huntress śledzi nowy zestaw phishingowy adversary-in-the-middle</b> powiązany z ponad 600 przejętymi tożsamościami u partnerów firmy. <span class="src"><a href="https://x.com/HuntressLabs/status/2128550467500388859">@HuntressLabs</a></span></li>
+        <li><b>Biuro FBI opublikowało na X link przepisany przez Microsoft Safe Links,</b> który zdradzał adres e-mail pracownika, identyfikator dzierżawy Microsoft 365 i znacznik czasu. Lekcja: sprawdzaj, co wklejasz z poczty. <span class="src"><a href="https://x.com/vxunderground/status/2128708148965884175">@vxunderground</a></span></li>
+        <li><b>Informatyk wysłał żonie hasła e-mailem, a ona straciła je w ataku phishingowym</b> – historia z The Register. <span class="src"><a href="https://x.com/Dinosn/status/2128449783782396388">@Dinosn</a></span></li>
+        <li><b>Ukryte instrukcje w zwykłych e-mailach mogą skłonić agentów AI do wycieku danych lub usuwania wiadomości</b> bez żadnego kliknięcia (The Hacker News). <span class="src"><a href="https://x.com/TheHackersNews/status/2128746147728789748">@TheHackersNews</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-chmura" data-cat="chmura">
+      <h3>Chmura i tożsamość <span class="count">2</span></h3>
+      <ul class="brief">
+        <li><b>Microsoft Perception zaleca zasadę wymagającą MFA odpornego na phishing, ale konta awaryjne (break-glass) zostają nią objęte,</b> jeśli nie wykluczysz ich przed uruchomieniem playbooka. <span class="src"><a href="https://x.com/ellishlomo/status/2128695210938905083">@ellishlomo</a></span></li>
+        <li><b>Microsoft Security w grudniu:</b> agent Triage w Perception proponuje werdykty dla alertów z uzasadnieniem do oceny przez analityka; podsumowanie zapowiedzi z Ignite. <span class="src"><a href="https://x.com/msftsecurity/status/2128538505416495522">@msftsecurity</a> · <a href="https://x.com/kj_ninja25/status/2128637002153349604">@kj_ninja25</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-intel" data-cat="intel">
+      <h3>Threat intel i IOC <span class="count">2</span></h3>
+      <ul class="brief">
+        <li><b>DDoS haktywistów:</b> NoName twierdzi, że atakował brytyjskich dostawców internetu (Wessex Internet, WightFibre, Spitfire), ZeroCrypt – port w Barcelonie, 404 CREW – tajlandzkie strony edukacyjne. <span class="src"><a href="https://x.com/FalconFeedsio/status/2128431213283283176">@FalconFeedsio</a> · <a href="https://x.com/FalconFeedsio/status/2128491813187248578">@FalconFeedsio</a> · <a href="https://x.com/FalconFeedsio/status/2128490430685958433">@FalconFeedsio</a></span></li>
+        <li><b>Otwarte katalogi przestępców:</b> MalwareHunterTeam wskazuje kolejne serwery z narzędziami, m.in. podszywające się pod SciActive QuickDAV, i plik „verslag.pdf.lnk” krążący w Belgii z fałszywą stroną „Security Check”. <span class="src"><a href="https://x.com/malwrhunterteam/status/2128446999137558738">@malwrhunterteam</a> · <a href="https://x.com/malwrhunterteam/status/2128444897208471698">@malwrhunterteam</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-prawo" data-cat="prawo">
+      <h3>Prawo i śledztwa <span class="count">6</span></h3>
+      <ul class="brief">
+        <li><b>Serbska policja zatrzymała dwóch Rosjan podejrzanych o prowadzenie platformy SEVA,</b> która od 2015 r. miała wyprać 294 mln dolarów; grozi im ekstradycja do Niemiec. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128574087165329547">@DarkWebInformer</a></span></li>
+        <li><b>Wielka Brytania musiała przyznać, że wydała Apple tajny nakaz umożliwienia dostępu do zaszyfrowanych danych</b> (Technical Capability Notice); tak orzekł Investigatory Powers Tribunal. <span class="src"><a href="https://x.com/Dinosn/status/2128463229542080698">@Dinosn</a> · <a href="https://www.schneier.com/blog/archives/2026/12/uk-forced-to-admit-it-served-apple-with-a-secret-decryption-order.html">Schneier</a></span></li>
+        <li><b>Izrael: akt oskarżenia wobec mężczyzny, którego groźby wobec żony wykryły systemy bezpieczeństwa Anthropic;</b> według policji prosił Claude'a o usunięcie rozmowy. <span class="src"><a href="https://x.com/HackRead/status/2128467139321299303">@HackRead</a></span></li>
+        <li><b>Niepotwierdzone: twórca nieoficjalnego portu GTA VI na PC miał zostać zatrzymany</b> po rzekomym wykorzystaniu błędu dającego nielimitowane tokeny Claude; ani Anthropic, ani policja tego nie potwierdzili. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128560887556632811">@DarkWebInformer</a></span></li>
+        <li><b>ENISA została głównym węzłem (Top-Level Root) w programie CVE.</b> <span class="src"><a href="https://x.com/CVEannounce/status/2128546313818227133">@CVEannounce</a></span></li>
+        <li><b>Brytyjski minister radzi obywatelom założenie drugiego konta bankowego</b> na wypadek cyberataku na bank. <span class="src"><a href="https://x.com/Dinosn/status/2128679563504898502">@Dinosn</a> · <a href="https://x.com/HackingLZ/status/2128464325417324710">@HackingLZ cytuje @BBCNews</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-narzedzia" data-cat="narzedzia">
+      <h3>Narzędzia i badania <span class="count">5</span></h3>
+      <ul class="brief">
+        <li><b>Narzędzia:</b> globalna wersja frameworka ARTEX do testów (do wykrywania i obrony), AdminToSystem-HTTP.sys, tygodniowa wersja ZAP, obfuskator HimitsuObfuscator i biblioteki do sanityzacji HTML (js-xss, html-sanitizer, AntiSamy). <span class="src"><a href="https://x.com/KitPloit/status/2128399070158893103">@KitPloit</a> · <a href="https://x.com/CyberWarship/status/2128436332313636870">@CyberWarship</a> · <a href="https://x.com/KitPloit/status/2128721157763355055">@KitPloit</a></span></li>
+        <li><b>Niepotwierdzone: Cobalt Strike od ponad sześciu dni nie działa,</b> skarżą się zespoły red team; producent milczy. <span class="src"><a href="https://x.com/HackingLZ/status/2128556343095181819">@HackingLZ cytuje @v3ga_hax</a></span></li>
+        <li><b>AI w ofensywie:</b> STÖK twierdzi, że w jego testach otwarte modele znajdują więcej luk w aplikacjach webowych przy ułamku kosztów; NahamSec uzyskał pierwszą ucieczkę z piaskownicy agenta AI; HackingLZ krytykuje „harnessy” pentestowe, w których LLM robi też to, co powinno być deterministyczne. <span class="src"><a href="https://x.com/stokfredrik/status/2128440173989958108">@stokfredrik</a> · <a href="https://x.com/NahamSec/status/2128667260252553694">@NahamSec</a> · <a href="https://x.com/HackingLZ/status/2128685825760297160">@HackingLZ</a></span></li>
+        <li><b>Metasploit, nowy odcinek „Hacktics &amp; Telemetry”:</b> RCE bez uwierzytelnienia w GeoServer, zagrożenia ARTEX i fałszowanie kalendarza w Zimbrze. <span class="src"><a href="https://x.com/metasploit/status/2128507298054357208">@metasploit</a></span></li>
+        <li><b>Rynek:</b> Aikido Security wyceniane na 4 mld dolarów po rundzie 370 mln; SentinelOne z przychodem 315 mln dolarów w III kwartale (+22%). <span class="src"><a href="https://x.com/SecurityWeek/status/2128515854656577995">@SecurityWeek</a> · <a href="https://x.com/SentinelOne/status/2128597385458725236">@SentinelOne</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="k-lektury" data-cat="lektury">
+      <h3>Lektury i poradniki <span class="count">6</span></h3>
+      <ul class="brief">
+        <li><b>Darknet Diaries, odcinek 183:</b> S1REN o niewiadomych w pentestach, od ślepej strony logowania po interwencję zespołu na lotnisku. <span class="src"><a href="https://x.com/JackRhysider/status/2128566356089909683">@JackRhysider</a></span></li>
+        <li><b>Kaspersky, raport za III kwartał:</b> AI znajduje luki szybciej, niż producenci je łatają, ale najczęściej wykrywane exploity wciąż dotyczą błędów z lat 2017–2018. <span class="src"><a href="https://x.com/kaspersky/status/2128459190444134799">@kaspersky</a></span></li>
+        <li><b>O metrykach i łataniu:</b> Anton Chuvakin o metrykach SOC w czasach AI; The Hacker News o tym, że atak trwa średnio 18 godzin, a łatanie krytycznych luk w finansach 62 dni. <span class="src"><a href="https://x.com/anton_chuvakin/status/2128567963997380678">@anton_chuvakin</a> · <a href="https://x.com/TheHackersNews/status/2128461876631941249">@TheHackersNews</a></span></li>
+        <li><b>Breach Please o zaszytym haśle w produkcie HPE</b> jako sygnale problemów z procesem wytwarzania oprogramowania. <span class="src"><a href="https://x.com/MalwareJake/status/2128592347093221675">@MalwareJake</a></span></li>
+        <li><b>Konferencje i kursy:</b> „Reverse-Bleichenbacher” na Black Hat Asia, sesje dla zarządów na Black Hat Europe 8 grudnia, kurs SANS SEC546 o bezpieczeństwie agentów AI, SANS CDI 14–19 grudnia, SOCON 2027 i ContinuumCon 2027. <span class="src"><a href="https://x.com/BlackHatEvents/status/2128391548698026108">@BlackHatEvents</a> · <a href="https://x.com/BlackHatEvents/status/2128413982012608661">@BlackHatEvents</a> · <a href="https://x.com/SANSInstitute/status/2128500775043117286">@SANSInstitute</a> · <a href="https://x.com/SANSInstitute/status/2128504632825500043">@SANSInstitute</a> · <a href="https://x.com/SpecterOps/status/2128610265495146961">@SpecterOps</a> · <a href="https://x.com/_JohnHammond/status/2128549959289000311">@_JohnHammond</a></span></li>
+        <li><b>Kalendarz i nauka:</b> trzeci dzień adwentowego code review PentesterLab, zestaw przetrwania Advent of Cyber od TryHackMe, newsletter Runy Sandvik (m.in. malware wymierzone w społeczeństwo obywatelskie w Azerbejdżanie) i książka theXSSrat o rekonesansie i testach API. <span class="src"><a href="https://x.com/PentesterLab/status/2128618849453138113">@PentesterLab</a> · <a href="https://x.com/tryhackme/status/2128490713448927612">@tryhackme</a> · <a href="https://x.com/runasand/status/2128541226869866576">@runasand</a> · <a href="https://x.com/theXSSrat/status/2128499089008447562">@theXSSrat</a></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Źródła: wpisy z ostatnich ~24 h od wybranych kont o cyberbezpieczeństwie na X oraz raporty, do których te wpisy się odnoszą.
+  </footer>
+  </div><!-- /lang-pl -->
+
+
+  <!-- ==================== ENGLISH ==================== -->
+  <div class="lang-en" lang="en">
+  <div class="dateline"><span>Friday, 4 December 2026</span><span>Issue no. 17</span><span>319 posts · 398 accounts · 64 news items</span></div>
+  <nav class="toc">
+    <a href="#en-strona1">Front page</a>
+    <a href="#en-artykuly">Stories</a>
+    <a href="#en-newsy">All news</a>
+    <a class="sub" href="#en-k-polska">Poland</a>
+    <a class="sub" href="#en-k-zeroday">Zero-days</a>
+    <a class="sub" href="#en-k-podatnosci">Vulnerabilities</a>
+    <a class="sub" href="#en-k-ransomware">Ransomware</a>
+    <a class="sub" href="#en-k-wycieki">Breaches</a>
+    <a class="sub" href="#en-k-malware">Malware</a>
+    <a class="sub" href="#en-k-apt">APTs</a>
+    <a class="sub" href="#en-k-phishing">Phishing</a>
+    <a class="sub" href="#en-k-chmura">Identity</a>
+    <a class="sub" href="#en-k-intel">Threat intel</a>
+    <a class="sub" href="#en-k-prawo">Law</a>
+    <a class="sub" href="#en-k-narzedzia">Tools</a>
+    <a class="sub" href="#en-k-lektury">Reading</a>
+  </nav>
+
+  <section class="front" id="en-strona1">
+    <div class="heroes">
+      <div class="hero">
+        <div class="kicker">Top story</div>
+        <h2>UK NCSC: the cryptography discovery "is new and valid", but there is no immediate threat. Cloudflare moves two years faster</h2>
+        <p>Day two of the cryptography turmoil brought the first confirmation from outside the US. Former NSA cybersecurity director Rob Joyce cools things down: RSA is not broken, this is a strategic call, not an alarm. The community still wants details.</p>
+        <a class="more" href="#en-a-pqc">Read the full story →</a>
+      </div>
+      <div class="hero second">
+        <div class="kicker">Second story</div>
+        <h2>A 21-year-old Linux kernel flaw lets crafted IPv6 packets bypass the firewall</h2>
+        <p>CVE-2026-139281 in Netfilter's conntrack module needs no login and no user interaction. Fixes are in the mainline kernel, but some distributions, including Debian, have not shipped them yet.</p>
+        <a class="more" href="#en-a-linux">Read the full story →</a>
+      </div>
+    </div>
+    <div class="briefs">
+      <h3>The 60-second briefing</h3>
+      <ol class="top">
+        <li><span><a href="#en-a-pqc">NCSC and Rob Joyce</a>: the discovery is real, no need to panic.</span></li>
+        <li><span><a href="#en-a-linux">Linux</a>: firewall bypass via IPv6, Debian still unpatched.</span></li>
+        <li><span><a href="#en-a-ai">DoorDash and the ABA</a>: more companies hit by AI-driven attacks.</span></li>
+        <li><span><a href="#en-a-acronis">Acronis Backup</a>: cPanel and Plesk plugin flaw exploited in attacks.</span></li>
+        <li><span><a href="#en-a-copilot">Microsoft 365 Copilot</a>: three zero-click attacks stealing email.</span></li>
+        <li><span><a href="#en-a-pzh">NIZP PZH</a>: incident at Poland's public health institute, external integrations cut off.</span></li>
+        <li><span><a href="#en-a-entra">Huntress</a>: device-code phishing in 305 organisations.</span></li>
+        <li><span><a href="#en-a-apt">GitHub</a>: 80,000 Chinese espionage commands in commit history.</span></li>
+        <li><span><a href="#en-a-ransomware">Nvidia, AstraZeneca, Mattel</a>: unverified gang claims.</span></li>
+        <li><span><a href="#en-n-geovision">GeoVision</a>: camera software abused for cryptomining.</span></li>
+      </ol>
+    </div>
+  </section>
+  <div class="stats">
+    <button class="stat" type="button" data-filter="zeroday"><b>2</b><span>Actively exploited</span></button>
+    <button class="stat" type="button" data-filter="ransomware wycieki"><b>13</b><span>Ransomware &amp; breaches</span></button>
+    <button class="stat" type="button" data-filter="polska"><b>6</b><span>From Poland</span></button>
+    <button class="stat" type="button" data-filter="all"><b>64</b><span>News items in total</span></button>
+  </div>
+
+  <h2 class="section" id="en-artykuly">Stories</h2>
+
+  <article class="full" id="en-a-pqc" data-cat="intel narzedzia polska">
+    <div class="kicker pl">Cryptography · post-quantum · update · Niebezpiecznik, Zaufana Trzecia Strona, CyberDefence24</div>
+    <h3>NCSC confirms a "new and valid" discovery, Rob Joyce says "not an alarm". What changed since yesterday</h3>
+    <p class="lead">Ollie Whitehouse, CTO of the UK's NCSC, said on 3 December that there has been a discovery that is "new" and "valid" and concerns cryptography in use today, but poses no immediate threat. He did not say which algorithms are affected. The UK deadline for a full migration to post-quantum cryptography (January 2031) is unchanged, though "under ongoing review".</p>
+    <div class="body">
+      <p>According to Whitehouse, about 70% of UK internet traffic is already protected by post-quantum algorithms. Australia's ASD recommends faster deployment where the risk is high. Cloudflare moved its deadline for going fully post-quantum from 2029 to 2027: in Q1 2027 it wants to issue post-quantum Merkle Tree Certificates, in Q2 to cover JWTs, TLS and SSH, and by year-end all products and critical vendors. The company says 73% of human connections to its network already use post-quantum encryption. 0xTib3rius points out that Cloudflare gives itself four months for an "urgent" problem without saying what the problem is.</p>
+      <p>The most-quoted voice of reason was a post by Rob Joyce, NSA's former director of cybersecurity: people are reading too much into the government statements, "there is no break of RSA", elliptic curves are still solid, and the appeal is "a strategic call to arms", not "a tactical emergency". He recommends inventorying cryptography, requiring CNSA 2.0 in new purchases and prioritising firmware signatures and hardware roots of trust. Kim Zetter adds that NSA's warning about adversaries "already collecting" encrypted data is nothing new: every intelligence service, the NSA included, has done it for decades. Elli Shlomo recalls that P-256 left the CNSA suite back in 2015–2016, so yesterday's reading of the inventory list as proof that 256-bit curves are broken is an over-interpretation.</p>
+      <h4>Unverified reports and criticism</h4>
+      <p>Niebezpiecznik, citing press reports, writes that according to The Times RSA-2048 has not been broken by AI, and that the US government has told AI companies, including Anthropic and OpenAI, to move work on breaking cryptography into closed teams working with the NSA. Kim Zetter calls that understandable for defensive reasons but notes the agency's offensive interest. We found no official confirmation of these reports and treat them as unverified. Criticism of the communication is not letting up: Vitalik Buterin calls for open publication of results, or at least saying which algorithms are affected and by how much; Jeremiah Grossman invokes Kerckhoffs's principle and asks why Signal is not among the signatories; Matt Johansen writes that after a month of "critical" PHP, Nginx and SSH bugs with no mass exploitation, security teams no longer know when to treat something as an emergency. Zaufana Trzecia Strona jokes that announcing an RSA vulnerability on 24 December at 4 pm would be the perfect end to the year. Cryptocurrency markets keep falling.</p>
+      <div class="todo"><b>What to do:</b> start with an inventory: Florian Roth of Nextron released the open-source KEMtrail scanner, which shows for each TLS and SSH server whether it supports and negotiates hybrid post-quantum key exchange and whether classical-only clients can still connect (nmap does not show the difference). In his test, 44 of 50 major sites negotiated a hybrid key, but all of them used classical certificates. Priority: key exchange first (X25519MLKEM768 in TLS, ML-KEM in recent OpenSSH), then signatures. Do not rotate keys in a panic.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/Dinosn/status/2128541043843035327">@Dinosn: NCSC</a> · <a href="https://x.com/KimZetter/status/2128503472542887980">@KimZetter quoting @RGB_Lights</a> · <a href="https://x.com/KimZetter/status/2128540817736577219">@KimZetter</a> · <a href="https://x.com/KimZetter/status/2128580209003598234">@KimZetter: NSA</a> · <a href="https://x.com/niebezpiecznik/status/2128753287050526968">@niebezpiecznik</a> · <a href="https://x.com/Zaufana3Strona/status/2128496972248338528">@Zaufana3Strona</a> · <a href="https://x.com/CyberDefence24/status/2128475817302781970">@CyberDefence24</a> · <a href="https://x.com/DarkWebInformer/status/2128581700309647560">@DarkWebInformer quoting @Cloudflare</a> · <a href="https://x.com/0xTib3rius/status/2128542209175875920">@0xTib3rius</a> · <a href="https://x.com/0xTib3rius/status/2128517155473797489">@0xTib3rius quoting @VitalikButerin</a> · <a href="https://x.com/jeremiahg/status/2128502046257270996">@jeremiahg</a> · <a href="https://x.com/jeremiahg/status/2128503833945100318">@jeremiahg: Signal</a> · <a href="https://x.com/mattjay/status/2128517468339548375">@mattjay</a> · <a href="https://x.com/ellishlomo/status/2128393926469935129">@ellishlomo</a> · <a href="https://x.com/cyb3rops/status/2128591153792463189">@cyb3rops: KEMtrail</a> · <a href="https://x.com/SecurityWeek/status/2128712148452815131">@SecurityWeek</a> · <a href="https://x.com/vxunderground/status/2128487209959625128">@vxunderground</a></li>
+        <li>Reports: <a href="https://www.theregister.com/security/2026/12/03/cto-at-uk-cyber-agency-there-is-an-undisclosed-issue-with-current-cryptography-but-no-immediate-threat/5314346">The Register: NCSC</a> · <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a> · <a href="https://www.securityweek.com/governments-tech-giants-urge-faster-transition-to-post-quantum-cryptography/">SecurityWeek</a> · <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">companies' joint statement</a> · <a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw/">Rob Joyce</a> · <a href="https://github.com/Nextron-Labs/KEMtrail">KEMtrail</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="full" id="en-a-linux" data-cat="podatnosci">
+    <div class="kicker">Vulnerabilities · Linux kernel · firewall</div>
+    <h3>A 21-year-old bug: crafted IPv6 fragments slip past Linux firewall rules</h3>
+    <p class="lead">CVE-2026-139281 is a flaw in Netfilter's connection tracking (conntrack) subsystem. A remote, unauthenticated attacker can send fragmented IPv6 packets with long extension headers and get them through firewall rules that should block them. The bug has been there since kernel 2.6.15 in 2006.</p>
+    <div class="body">
+      <p>It was found by Jérémy Jean of France's ANSSI; technical details were already public in an August kernel patch submission. Red Hat rates it 9.1 on CVSS (critical), Canonical only 6.9 (medium), which shows how much the impact depends on configuration: the most exposed systems are those that filter IPv6 traffic statefully, i.e. routers, gateways and servers with nftables/iptables rules. Fixes landed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1. Debian 12 and 13 are marked vulnerable and await an update, and Canonical is still working out which Ubuntu releases are affected. No attacks have been reported so far.</p>
+      <div class="todo"><b>What to do:</b> install the updated kernel as soon as your distribution ships it, and reboot. Until then, disable IPv6 where it is not needed (Red Hat's advice) and drop unusually fragmented IPv6 packets at the network edge. Do not rely on the host firewall alone: network segmentation limits the impact of a bypass.</div>
+    </div>
+    <div class="sources"><b>Sources:</b> <a href="https://x.com/TheHackersNews/status/2128556910370771006">@TheHackersNews</a> · <a href="https://x.com/BleepinComputer/status/2128570440335454252">@BleepinComputer</a> · <a href="https://x.com/DarkWebInformer/status/2128572043662602701">@DarkWebInformer</a> · <a href="https://x.com/Dinosn/status/2128680502093889753">@Dinosn</a> · <a href="https://x.com/blueteamsec1/status/2128571508830490843">@blueteamsec1</a> · <a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html">The Hacker News</a></div>
+  </article>
+
+  <article class="full" id="en-a-ai" data-cat="apt intel wycieki polska">
+    <div class="kicker pl">AI-driven attacks · update · Sekurak, CyberDefence24</div>
+    <h3>DoorDash and the American Bar Association hit by AI-driven attacks. Microsoft: 7 minutes from first command to subscriber data</h3>
+    <p class="lead">DoorDash disclosed a data breach it attributes to attackers using automated AI tools. From 22 October to 25 November they probed its systems and got in through a vulnerability. Mostly contact details leaked: names, emails, phone numbers and delivery addresses, and for some couriers also delivery counts and referral bonus amounts.</p>
+    <div class="body">
+      <p>The company says passwords, full bank and card numbers and couriers' ID numbers are safe; it did not say how many people are affected. The American Bar Association took its website offline on 24 November after "a high volume of AI-powered malicious activity" and had not restored it by 3 December. An unverified source speaks of a breach and a ransom demand; the ABA does not confirm either. Microsoft, in turn, linked an attack on an internet provider's Linux servers to CyberStrikeAI, a platform built for authorised testing. About seven minutes after the first recovered command, the attackers were querying subscriber records (names, addresses, phone numbers, account IDs, equipment details), and after 13 minutes they had web shells on three more servers. They took the database password from an application config file. They later swapped CyberStrikeAI for a modified ARTEX variant called "Hounded". Microsoft saw similar behaviour in seven other incidents but has no proof the attack ran without a human.</p>
+      <p>Hunt.io described the infrastructure behind the breaches of seven South Korean financial institutions in late September and early October (about 66,000 people and 2,200 companies): a Hong Kong jump server with 105 MB of operational files, including AI model-routing scripts and 19 Claude Code agent skills, plus 1,303 ARTEX-tagged IP addresses in 30 countries. CrowdStrike attributes the attacks with moderate confidence to a single Chinese-speaking, financially motivated operator. Vectra advises treating ARTEX default strings (user agents artex-enrich/* and norma/*, ArtexProbe accounts, the C:\ProgramData\artx5v\ folder, requests to webhook[.]site) only as leads, because forks change them weekly, and building detection on behaviour: one source touching many apps within minutes, bursts broken by pauses while the model responds, up to 2,900 failed sign-ins per minute. BushidoToken recalls the FBI warning that ARTEX traffic runs through residential proxies, Tor and compromised relays. In Poland, CyberDefence24 notes that the more than 700,000 cards an AI agent stole from payment gateways (covered yesterday) include cards from Poland, and over 9,000 people signed up within a day for Sekurak's free event on offensive AI frameworks.</p>
+      <div class="todo"><b>What to do:</b> remove plaintext passwords from application config files (use a secrets manager), and alert on sudden bursts of requests to many paths and apps from a single source and on mass failed sign-ins. In Entra logs, look for one IP signing in to three or more service principals within an hour with a mix of failures and successes. DoorDash customers: expect phishing that uses real delivery addresses.</div>
+    </div>
+    <div class="sources"><b>Sources:</b>
+      <ul>
+        <li>X: <a href="https://x.com/BleepinComputer/status/2128657815736570324">@BleepinComputer: DoorDash</a> · <a href="https://x.com/DarkWebInformer/status/2128616454555902057">@DarkWebInformer: DoorDash</a> · <a href="https://x.com/BleepinComputer/status/2128605034279522671">@BleepinComputer: ABA</a> · <a href="https://x.com/HackRead/status/2128468677850710138">@HackRead</a> · <a href="https://x.com/DarkReading/status/2128548428623786108">@DarkReading</a> · <a href="https://x.com/ellishlomo/status/2128503499423936878">@ellishlomo quoting @MsftSecIntel</a> · <a href="https://x.com/crocodylii/status/2128674903423648221">@crocodylii quoting @Huntio</a> · <a href="https://x.com/DFIR_Radar/status/2128686356658303057">@DFIR_Radar</a> · <a href="https://x.com/BushidoToken/status/2128560309937799256">@BushidoToken</a> · <a href="https://x.com/CyberDefence24/status/2128525474443759970">@CyberDefence24</a> · <a href="https://x.com/Sekurak/status/2128547457051296190">@Sekurak</a> · <a href="https://x.com/TheHackersNews/status/2128549163071889808">@TheHackersNews</a></li>
+        <li>Reports: <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">BleepingComputer: DoorDash</a> · <a href="https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/">BleepingComputer: ABA</a> · <a href="https://hackread.com/microsoft-linux-attack-internet-provider-cyberstrikeai/">Hackread</a> · <a href="https://hunt.io/blog/artex-south-korea-bank-infrastructure">Hunt.io</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI FLASH</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="full" id="en-a-acronis" data-cat="zeroday podatnosci">
+      <div class="kicker">Zero-day · backups · hosting</div>
+      <h3>Acronis: backup plugin flaw for cPanel, WHM and Plesk exploited in attacks</h3>
+      <p class="lead">Acronis released fixes for CVE-2026-87887, an authorisation flaw in the Acronis Backup plugin for cPanel/WHM and Plesk that lets an unprivileged remote attacker reach sensitive data. The vendor confirms limited, targeted attacks, and on 3 December CISA added the flaw to its KEV catalogue.</p>
+      <div class="body">
+        <p>The Hacker News gives it a CVSS score of 7.5. Fixes: build 1.8.12-659 for Plesk and a hotfix for version 1.9.3 for cPanel; users on 1.9.4 are told to downgrade to 1.9.3.1031. A similar flaw, CVE-2026-87886, was patched in September. The plugin runs on multi-tenant hosting servers, so access to backups can mean access to data from many sites at once. US federal agencies have two weeks to patch.</p>
+        <div class="todo"><b>What to do:</b> update the plugin per advisory SEC-12645. Check the backup settings for changed protection plans and for unknown pre- or post-backup commands in the options.</div>
+      </div>
+      <div class="sources"><b>Sources:</b> <a href="https://x.com/CISACyber/status/2128584833853001767">@CISACyber</a> · <a href="https://x.com/TheHackersNews/status/2128705912286347740">@TheHackersNews</a> · <a href="https://x.com/BleepinComputer/status/2128755559528644671">@BleepinComputer</a> · <a href="https://x.com/Dinosn/status/2128724255957520389">@Dinosn</a> · <a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/">BleepingComputer</a></div>
+    </article>
+    <article class="full" id="en-a-copilot" data-cat="podatnosci malware chmura">
+      <div class="kicker">AI · Microsoft 365 · supply chain</div>
+      <h3>Three zero-click attacks on Microsoft 365 Copilot and fake MCP servers on GitHub</h3>
+      <p class="lead">Cato AI Labs described three "ReLeak" attack chains that bypassed Microsoft 365 Copilot's prompt-injection protections. All it took was for a malicious email to be retrieved by the assistant during an ordinary user request; nothing had to be clicked or approved.</p>
+      <div class="body">
+        <p>Internal email data was exfiltrated three ways: in an image URL relayed through Bing, through a link saved in OneDrive or SharePoint and fetched by Microsoft's background processes, and through the code interpreter despite the sandbox's documented network block. The flaws were reported between 29 July and 20 August and fixed on 17 September and 11 and 15 November; no in-the-wild attacks are known. The Hacker News also describes a campaign in which criminals artificially boost the popularity of GitHub repositories hosting fake MCP servers for Claude, Cursor and Cline users. The crypto-stealing code runs before the AI agent makes its first tool call.</p>
+        <div class="todo"><b>What to do:</b> install MCP servers only from the vendor's official sources, check the author and repository history rather than the star count, and run them in an isolated environment. M365 admins: limit Copilot's data access with least privilege and sensitivity labels.</div>
+      </div>
+      <div class="sources"><b>Sources:</b> <a href="https://x.com/BleepinComputer/status/2128481933193568303">@BleepinComputer</a> · <a href="https://x.com/Dinosn/status/2128484270490403168">@Dinosn</a> · <a href="https://x.com/TheHackersNews/status/2128539157706523113">@TheHackersNews: MCP</a> · <a href="https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">The Hacker News</a></div>
+    </article>
+  </div>
+
+  <div class="pair">
+    <article class="full" id="en-a-pzh" data-cat="wycieki phishing polska">
+      <div class="kicker pl">Incident · healthcare · CyberDefence24, CERT Polska</div>
+      <h3>Incident at Poland's National Institute of Public Health PZH. CERT Polska warns ING Business customers</h3>
+      <p class="lead">NIZP PZH – PIB reported a cybersecurity incident detected on 30 November in its IT infrastructure. The institute cut off integrations with external institutions' systems, so access to its systems is limited.</p>
+      <div class="body">
+        <p>The incident was reported to the police cybercrime bureau (CBZC) and the data protection authority (UODO), and CSIRT CeZ and CSIRT NASK are investigating. The websites and the Centrum Dietetyki Online patient services are running without interruption. The institute did not say whether data leaked; according to CyberDefence24, digital affairs minister Krzysztof Gawkowski says the continuity of key services is not at risk. Separately, CERT Polska warns of a campaign aimed at ING's business customers: emails about a supposed need to update company details lead to a fake ING Business login page. To make the message look credible, the fraudsters include genuine security tips.</p>
+        <div class="todo"><b>What to do:</b> log in to business banking only from a bookmark or the app, never from an email link. Report suspicious messages at incydent.cert.pl or in the mObywatel app ("Bezpiecznie w sieci"). Institutions that exchange data with PZH: check integration logs and consider rotating the credentials used for data exchange.</div>
+      </div>
+      <div class="sources"><b>Sources:</b> <a href="https://x.com/CyberDefence24/status/2128759476010230239">@CyberDefence24</a> · <a href="https://x.com/CERT_Polska/status/2128534741028851776">@CERT_Polska</a> · <a href="https://www.cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/incydent-cyberbezpieczenstwa-w-narodowym-instytutcie-zdrowia-publicznego-pzh">CyberDefence24</a> · <a href="https://www.pzh.gov.pl/komunikat-w-sprawie-incydentu-cyberbezpieczenstwa/">NIZP PZH statement</a></div>
+    </article>
+    <article class="full" id="en-a-entra" data-cat="phishing chmura">
+      <div class="kicker">Phishing · Microsoft Entra · identity</div>
+      <h3>Device-code phishing: more than 400 rogue computers in 305 organisations</h3>
+      <p class="lead">Huntress described a campaign in which victims enter an attacker-generated code on Microsoft's genuine sign-in page. In return the criminals get access tokens, register their own device in Entra ID and obtain a Primary Refresh Token that survives even a password change.</p>
+      <div class="body">
+        <p>In November Huntress counted 468 registrations for 326 identities in 305 organisations and more than 400 rogue Windows devices. Their names follow the pattern "MH-" plus 16 uppercase hex characters, and build number 10.0.19041.928 is the ROADtools default. The goal appears to be data theft from OneDrive, SharePoint and Exchange. The operator takes weekends off. The same team is also tracking a new, fast-evolving adversary-in-the-middle phishing kit linked to more than 600 compromised identities.</p>
+        <div class="todo"><b>What to do:</b> block the device-code flow with Conditional Access where it is not needed. Review registered devices for "MH-…" names, remove unknown ones, revoke sessions and reset credentials. Roll out phishing-resistant MFA (FIDO2).</div>
+      </div>
+      <div class="sources"><b>Sources:</b> <a href="https://x.com/BleepinComputer/status/2128493166189818153">@BleepinComputer</a> · <a href="https://x.com/HuntressLabs/status/2128528967170929029">@HuntressLabs</a> · <a href="https://x.com/HuntressLabs/status/2128550467500388859">@HuntressLabs: AiTM</a> · <a href="https://x.com/blueteamsec1/status/2128493435003052346">@blueteamsec1</a> · <a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/">BleepingComputer</a> · <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations">Huntress</a></div>
+    </article>
+  </div>
+
+  <div class="pair">
+    <article class="full" id="en-a-ransomware" data-cat="ransomware">
+      <div class="kicker">Ransomware · update · unverified</div>
+      <h3>INC Ransom says it phoned Nvidia's executives. INCEPTION lists AstraZeneca and Taco Bell</h3>
+      <p class="lead">Unverified: INC Ransom, which yesterday listed Nvidia on its site claiming 650 GB of data, now says it contacted board members and staff by phone and that management "didn't care". It threatens to publish in 20 days.</p>
+      <div class="body">
+        <p>According to The Register, the group shows screenshots of documentation, drivers, NDA packages, roadmaps and Vera Rubin prototypes from 2019–2026; Nvidia did not respond. Earlier, in November, the company was listed by The Gentlemen, and Nvidia said then it had found no sign its systems were affected. INCEPTION, also unverified, claims a total of 3.53 TB of data from AstraZeneca, AbbVie and Yum! Brands (Taco Bell, KFC), including hundreds of thousands of patient and physician records and more than 1.4 million employee SSNs, and after its deadline passed it published 313 GB of Mattel data. The UK ban on ransom payments by the public sector, which we covered yesterday, will according to The Hacker News come with a 72-hour deadline for medium and large companies to report an attack.</p>
+        <div class="todo"><b>What to do:</b> gang claims are not proof, but prepare for phishing and extortion using data that may have leaked. Companies: have a procedure ready for extortion calls to staff and executives; do not engage without your incident response team.</div>
+      </div>
+      <div class="sources"><b>Sources:</b> <a href="https://x.com/H4ckmanac/status/2128599064828641488">@H4ckmanac</a> · <a href="https://x.com/FalconFeedsio/status/2128408718559883523">@FalconFeedsio</a> · <a href="https://x.com/Dinosn/status/2128680384267239687">@Dinosn</a> · <a href="https://x.com/DarkWebInformer/status/2128649337450217657">@DarkWebInformer: INCEPTION</a> · <a href="https://x.com/DarkWebInformer/status/2128544879940678020">@DarkWebInformer: Mattel</a> · <a href="https://x.com/TheHackersNews/status/2128749010534207813">@TheHackersNews: UK</a> · <a href="https://www.theregister.com/cyber-crime/2026/12/03/nvidia-ransomed-again-crew-claims-execs-didnt-care/5314398">The Register</a> · <a href="https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html">The Hacker News</a></div>
+    </article>
+    <article class="full" id="en-a-apt" data-cat="apt">
+      <div class="kicker">APT · China · espionage</div>
+      <h3>GitHub commit history exposed two years of Chinese spies' commands</h3>
+      <p class="lead">Apiiro decoded more than 80,000 commands that a China-aligned group left in public GitHub commit histories. The campaign, called "Operation ShadowCloud" by Kaspersky and "Bronze Sandcastle" by Sophos, used 104 repositories, 92 of which could be tied to victims in about 23 countries.</p>
+      <div class="body">
+        <p>The GitDoor and GraphDoor implants communicated via SharePoint, GitHub and the Ably service, so the traffic looked like ordinary cloud work. Apiiro counted 494 Windows programs, 170 side-loading DLLs and 87 GitDoor versions. Victims included Taiwanese political parties and military suppliers, the Philippine Coast Guard, Mexico's economy ministry and Argentina's foreign ministry. Activity matched Beijing office hours.</p>
+        <div class="todo"><b>What to do:</b> monitor workstation connections to the GitHub, Graph/SharePoint and similar APIs from processes that should not use them. Hunt for suspicious DLL side-loading in program folders and unusual scheduled tasks.</div>
+      </div>
+      <div class="sources"><b>Sources:</b> <a href="https://x.com/SecurityWeek/status/2128520983308816774">@SecurityWeek</a> · <a href="https://x.com/Dinosn/status/2128527254913430015">@Dinosn</a> · <a href="https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/">SecurityWeek</a></div>
+    </article>
+  </div>
+
+  <h2 class="section" id="en-newsy">All news</h2>
+  <div class="news">
+    <div class="news-tools">
+      <input class="news-filter" type="search" placeholder="Search the news (e.g. CVE, Fortinet, ransomware)…" aria-label="Search the news">
+      <div class="chips">
+        <button type="button" data-filter="all" class="on">All</button>
+        <button type="button" data-filter="polska">Poland</button>
+        <button type="button" data-filter="zeroday">Zero-days &amp; active attacks</button>
+        <button type="button" data-filter="podatnosci">Vulnerabilities &amp; patches</button>
+        <button type="button" data-filter="ransomware">Ransomware</button>
+        <button type="button" data-filter="wycieki">Data breaches</button>
+        <button type="button" data-filter="malware">Malware &amp; campaigns</button>
+        <button type="button" data-filter="apt">APTs &amp; nation states</button>
+        <button type="button" data-filter="phishing">Phishing &amp; fraud</button>
+        <button type="button" data-filter="chmura">Cloud &amp; identity</button>
+        <button type="button" data-filter="intel">Threat intel &amp; IOCs</button>
+        <button type="button" data-filter="prawo">Law &amp; investigations</button>
+        <button type="button" data-filter="narzedzia">Tools &amp; research</button>
+        <button type="button" data-filter="lektury">Reading &amp; guides</button>
+      </div>
+    </div>
+    <p class="filter-note">Filter: <span></span> · <button type="button">show all</button></p>
+    <p class="no-results">No news matches your search.</p>
+
+    <section class="cat pl" id="en-k-polska" data-cat="polska">
+      <h3>Poland <span class="count">3</span></h3>
+      <ul class="brief">
+        <li><b>European Commission: Meta is not doing enough against scams.</b> Preliminary findings in proceedings running since 2024 say the company misjudged the risk of fraudulent ads and did not adapt detection of the accounts that publish them. <span class="src"><a href="https://x.com/CyberDefence24/status/2128503511629365323">@CyberDefence24</a></span></li>
+        <li><b>Poland's interior ministry announces amendments to the law implementing the Law Enforcement Directive</b> after objections from the European Commission, comments by the data protection authority UODO and an appeal by Panoptykon; not everything depends on the ministry, though. <span class="src"><a href="https://x.com/CyberDefence24/status/2128744973487022537">@CyberDefence24</a></span></li>
+        <li><b>Polish threat intelligence firm RIFFSEC featured in a CB Insights report</b> alongside competitors such as Flashpoint, KELA and SOCRadar; its regional knowledge and Telegram channel monitoring are named as advantages. <span class="src"><a href="https://x.com/getriffsec/status/2128394423100686635">@getriffsec</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-zeroday" data-cat="zeroday">
+      <h3>Zero-days &amp; active attacks <span class="count">1</span></h3>
+      <ul class="brief">
+        <li id="en-n-geovision"><span class="hot">Urgent</span><b>GeoVision: internet-exposed camera software was used to infect 13 organisations with the XMRig miner</b> (mostly 8–10 November). The attackers used a vulnerable driver (BYOVD) to disable Defender and a Go loader communicating over the DHT network. Huntress advises putting the software behind a VPN and hunting for shells spawned by GeoStartupAgentService.exe. <span class="src"><a href="https://x.com/_josehelps/status/2128625829970333963">@_josehelps</a> · <a href="https://www.huntress.com/blog/geovision-camera-software-xmrig-cryptominer">Huntress</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-podatnosci" data-cat="podatnosci">
+      <h3>Vulnerabilities &amp; patches <span class="count">6</span></h3>
+      <ul class="brief">
+        <li><b>CODESYS, update: a critical flaw (CVSS 9.8) lets attackers take over industrial controllers without a password or interaction;</b> network access to the controller's online services is enough. It affects 26 products, half still awaiting patches; we covered the public PoC for CVE-2026-127148 yesterday. <span class="src"><a href="https://x.com/TheHackersNews/status/2128546477282857008">@TheHackersNews</a> · <a href="https://x.com/Dinosn/status/2128556744116691168">@Dinosn</a></span></li>
+        <li><b>Zimbra, update:</b> five of the nine flaws described by Rapid7 still have no fix, and an attacker can keep mailbox access even after a password reset and session revocation. Public PoCs exist. <span class="src"><a href="https://x.com/TheHackersNews/status/2128753178707681301">@TheHackersNews</a></span></li>
+        <li><b>Android, December patches:</b> patch level 2026-12-01 fixes 85 flaws (1 critical and 84 high), with no signs of exploitation. <span class="src"><a href="https://x.com/SecurityWeek/status/2128437672624705684">@SecurityWeek</a> · <a href="https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/">SecurityWeek</a></span></li>
+        <li><b>Chrome: an update fixes 10 V8 engine bugs found with the help of an AI model;</b> according to the post, the model suggests attack techniques the authors had not seen before. <span class="src"><a href="https://x.com/LiveOverflow/status/2128503289339941350">@LiveOverflow quoting @itszn13</a></span></li>
+        <li><b>Microsoft: November Windows 11 updates (KB5132061) break Autodesk Desktop Connector sync;</b> larger files can be partly unreadable, a fix is in progress. <span class="src"><a href="https://x.com/BleepinComputer/status/2128434173899595844">@BleepinComputer</a></span></li>
+        <li><b>CrushMFT 27 replaces CrushFTP 12</b> as a ground-up, security-first rebuild. <span class="src"><a href="https://x.com/helpnetsecurity/status/2128422566884745601">@helpnetsecurity</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-ransomware" data-cat="ransomware">
+      <h3>Ransomware <span class="count">5</span></h3>
+      <ul class="brief">
+        <li><b>Unverified: the Takahashi group listed Genpact,</b> a US consulting firm, and threatens to publish data in about 16 days. <span class="src"><a href="https://x.com/FalconFeedsio/status/2128559794621702298">@FalconFeedsio</a></span></li>
+        <li><b>Unverified claims:</b> Qilin – Japanese news site J-CAST, Newcon Builders (Singapore) and Effico Servicios (Spain); Vexy – Brazilian pathology lab CEPAM; Everest – Italy's Cobo Group. <span class="src"><a href="https://x.com/H4ckmanac/status/2128725058541515002">@H4ckmanac</a> · <a href="https://x.com/FalconFeedsio/status/2128515984432705831">@FalconFeedsio</a> · <a href="https://x.com/H4ckmanac/status/2128609260984574354">@H4ckmanac: CEPAM</a> · <a href="https://x.com/H4ckmanac/status/2128746594300314064">@H4ckmanac: Cobo</a></span></li>
+        <li><b>Meduza Locker added 84 unidentified victims, Booba Team eight US ones,</b> including Dover Township, the City of Robinson and Harney County. <span class="src"><a href="https://x.com/FalconFeedsio/status/2128500135860773082">@FalconFeedsio</a> · <a href="https://x.com/FalconFeedsio/status/2128501375294415040">@FalconFeedsio</a></span></li>
+        <li><b>NCC Group: 1,049 claimed ransomware attacks in October, up 23% on September;</b> the firm links the rise to AI being used to find vulnerabilities. <span class="src"><a href="https://x.com/InfosecurityMag/status/2128482519192420808">@InfosecurityMag</a></span></li>
+        <li><b>The DFIR Report:</b> an attacker used the built-in wbadmin.exe to create a shadow copy backup containing ntds.dit and the SYSTEM and SECURITY registry hives. Worth alerting on unusual wbadmin use. <span class="src"><a href="https://x.com/TheDFIRReport/status/2128553737450815817">@TheDFIRReport</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-wycieki" data-cat="wycieki">
+      <h3>Data breaches <span class="count">5</span></h3>
+      <ul class="brief">
+        <li><b>Singapore mobile operator Zero1 confirmed a breach</b> of names, NRIC numbers, birth dates, phone numbers and addresses (incident on 25 November). Customers should watch out for SIM swap and number port attempts. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128531273068994593">@DarkWebInformer</a></span></li>
+        <li><b>Swedish clothing chain MQ Marqet confirmed a third-party breach</b> between 16 November and 1 December, including some customers' personal identity numbers. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128542250309210185">@DarkWebInformer</a></span></li>
+        <li><b>Canadian airline Air Creebec confirmed data theft in a cyberattack.</b> <span class="src"><a href="https://x.com/DarkWebInformer/status/2128569673314689333">@DarkWebInformer</a></span></li>
+        <li><b>Unverified: the same seller offers 21 million Sagawa Express shipment records and 13 million Tokyo Gas customer records for $600 and $500.</b> <span class="src"><a href="https://x.com/DarkWebInformer/status/2128524060355096635">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128534203868369201">@DarkWebInformer</a></span></li>
+        <li><b>Unverified offers:</b> data on almost all Claro Honduras customers, 18 million players from 19 online casinos, 363,000 records from Kean University and NJCU (including about 300,000 SSNs), 60,000 patients of Argentina's MisRx and 8,900 customers of France's Horizane Santé. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128537091189420317">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128550685260050805">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128615463181500821">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128520201012437203">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128540110069108768">@DarkWebInformer</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-malware" data-cat="malware">
+      <h3>Malware &amp; campaigns <span class="count">9</span></h3>
+      <ul class="brief">
+        <li><b>Lunex Stealer in a fake Google Translate extension</b> targets Europe's hospitality sector: it steals passwords, session cookies, card and crypto wallet data and gives remote control of the browser. <span class="src"><a href="https://x.com/TheHackersNews/status/2128493262789042519">@TheHackersNews</a> · <a href="https://x.com/HackRead/status/2128553117797236914">@HackRead</a></span></li>
+        <li><b>DevGating: eight malicious PyPI packages</b> unlock hidden code only when specific developer dependencies are present, which evades scanners and lets the malware survive package removal. <span class="src"><a href="https://x.com/TheHackersNews/status/2128541788843692132">@TheHackersNews</a></span></li>
+        <li><b>OlympicRAT via ClickFix:</b> emails impersonating German tax portals (e.g. abgabenportal[.]de) tell victims to paste a PowerShell command; the payload is carved out of the browser cache with no network request at all. Huntress also describes ClickFix with payloads hidden in PNG images. <span class="src"><a href="https://x.com/Unit42_Intel/status/2128597669211787733">@Unit42_Intel</a> · <a href="https://x.com/BleepinComputer/status/2128507046706516298">@BleepinComputer</a> · <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt">Unit 42</a></span></li>
+        <li><b>Apple removed 19 fake Meta Ads Manager apps</b> from the App Store; two appeared in paid search results above the real app and stole Facebook session cookies, so 2FA did not help. <span class="src"><a href="https://x.com/BleepinComputer/status/2128613826048237992">@BleepinComputer</a> · <a href="https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/">BleepingComputer</a></span></li>
+        <li><b>IRAHook (G DATA):</b> a Java RAT wrapped in Electron, distributed through the UnoPlay game client. <span class="src"><a href="https://x.com/virusbtn/status/2128433289572819093">@virusbtn</a></span></li>
+        <li><b>Cruciferra:</b> a malware-as-a-service loader uses two signed drivers (DCRCVDrv.sys and Alinubx.sys) to kill AV/EDR processes; at the time of research neither was on Microsoft's driver blocklist. <span class="src"><a href="https://x.com/SEKTOR7net/status/2128468543649759415">@SEKTOR7net</a></span></li>
+        <li><b>Kaspersky on the Triada and Keenadu backdoors</b> installed on phones before they are sold, and how companies can check the devices they buy. <span class="src"><a href="https://x.com/e_kaspersky/status/2128394197983994023">@e_kaspersky</a></span></li>
+        <li><b>Campaigns from researchers' posts:</b> compromised Colombian accounts send fake court notices carrying a RAT; a lure posing as an economic workshop schedule sets up a VS Code tunnel; malware spam impersonates Booking. <span class="src"><a href="https://x.com/SquiblydooBlog/status/2128467080047698356">@SquiblydooBlog</a> · <a href="https://x.com/SquiblydooBlog/status/2128636079599222898">@SquiblydooBlog</a> · <a href="https://x.com/JAMESWT_WT/status/2128484117914243343">@JAMESWT_WT</a></span></li>
+        <li><b>Unverified forum offers:</b> SenseRAT for $250 a month (hVNC, rootkit, wallet theft), a "Topmind" RAT allegedly evading EDR and seeking partners to distribute it via ClickFix, and the NotBan "bulletproof" host that ignores abuse reports. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128554098794389678">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128559056012865683">@DarkWebInformer</a> · <a href="https://x.com/DarkWebInformer/status/2128663480941359371">@DarkWebInformer</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-apt" data-cat="apt">
+      <h3>APTs &amp; nation states <span class="count">1</span></h3>
+      <ul class="brief">
+        <li><b>KmeX (SOCRadar):</b> a 2019 WebLogic bug, a 2021 OpenAM bug and FortiGate VPN credentials leaked in January 2025 were enough to get into 14 Mexican organisations, IMSS included; more than 280 million records were exfiltrated. <span class="src"><a href="https://x.com/socradar/status/2128484719956246929">@socradar</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-phishing" data-cat="phishing">
+      <h3>Phishing &amp; fraud <span class="count">4</span></h3>
+      <ul class="brief">
+        <li><b>Huntress is tracking a new adversary-in-the-middle phishing kit</b> linked to more than 600 compromised identities in its partners' environments. <span class="src"><a href="https://x.com/HuntressLabs/status/2128550467500388859">@HuntressLabs</a></span></li>
+        <li><b>An FBI field office posted on X a link rewritten by Microsoft Safe Links</b> that exposed an employee's email address, the Microsoft 365 tenant ID and a timestamp. Lesson: check what you paste from email. <span class="src"><a href="https://x.com/vxunderground/status/2128708148965884175">@vxunderground</a></span></li>
+        <li><b>An IT worker emailed passwords to his wife, who promptly lost them in a phishing attack</b> – a story from The Register. <span class="src"><a href="https://x.com/Dinosn/status/2128449783782396388">@Dinosn</a></span></li>
+        <li><b>Hidden instructions in ordinary emails can trick AI agents into leaking data or deleting messages</b> without a single click (The Hacker News). <span class="src"><a href="https://x.com/TheHackersNews/status/2128746147728789748">@TheHackersNews</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-chmura" data-cat="chmura">
+      <h3>Cloud &amp; identity <span class="count">2</span></h3>
+      <ul class="brief">
+        <li><b>Microsoft Perception recommends a policy requiring phishing-resistant MFA, but break-glass accounts stay in scope</b> unless you exclude them before the playbook session starts. <span class="src"><a href="https://x.com/ellishlomo/status/2128695210938905083">@ellishlomo</a></span></li>
+        <li><b>Microsoft Security in December:</b> the Triage Agent in Perception proposes verdicts on alerts with reasoning for analyst review; plus a roundup of Ignite announcements. <span class="src"><a href="https://x.com/msftsecurity/status/2128538505416495522">@msftsecurity</a> · <a href="https://x.com/kj_ninja25/status/2128637002153349604">@kj_ninja25</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-intel" data-cat="intel">
+      <h3>Threat intel &amp; IOCs <span class="count">2</span></h3>
+      <ul class="brief">
+        <li><b>Hacktivist DDoS:</b> NoName claims attacks on UK internet providers (Wessex Internet, WightFibre, Spitfire), ZeroCrypt on the Port of Barcelona, 404 CREW on Thai education websites. <span class="src"><a href="https://x.com/FalconFeedsio/status/2128431213283283176">@FalconFeedsio</a> · <a href="https://x.com/FalconFeedsio/status/2128491813187248578">@FalconFeedsio</a> · <a href="https://x.com/FalconFeedsio/status/2128490430685958433">@FalconFeedsio</a></span></li>
+        <li><b>Criminals' open directories:</b> MalwareHunterTeam points to more servers with tooling, including one posing as SciActive QuickDAV, and a "verslag.pdf.lnk" file circulating in Belgium with a fake "Security Check" page. <span class="src"><a href="https://x.com/malwrhunterteam/status/2128446999137558738">@malwrhunterteam</a> · <a href="https://x.com/malwrhunterteam/status/2128444897208471698">@malwrhunterteam</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-prawo" data-cat="prawo">
+      <h3>Law &amp; investigations <span class="count">6</span></h3>
+      <ul class="brief">
+        <li><b>Serbian police arrested two Russians suspected of running the SEVA platform,</b> which allegedly laundered $294 million since 2015; they face extradition to Germany. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128574087165329547">@DarkWebInformer</a></span></li>
+        <li><b>The UK had to admit it served Apple a secret order to enable access to encrypted data</b> (a Technical Capability Notice), following an Investigatory Powers Tribunal ruling. <span class="src"><a href="https://x.com/Dinosn/status/2128463229542080698">@Dinosn</a> · <a href="https://www.schneier.com/blog/archives/2026/12/uk-forced-to-admit-it-served-apple-with-a-secret-decryption-order.html">Schneier</a></span></li>
+        <li><b>Israel: a man was indicted after Anthropic's safety systems flagged his threats against his wife;</b> police say he asked Claude to delete the chat. <span class="src"><a href="https://x.com/HackRead/status/2128467139321299303">@HackRead</a></span></li>
+        <li><b>Unverified: the developer of an unofficial GTA VI PC port was reportedly arrested</b> after allegedly exploiting a bug granting unlimited Claude tokens; neither Anthropic nor police have confirmed it. <span class="src"><a href="https://x.com/DarkWebInformer/status/2128560887556632811">@DarkWebInformer</a></span></li>
+        <li><b>ENISA became a Top-Level Root in the CVE Program.</b> <span class="src"><a href="https://x.com/CVEannounce/status/2128546313818227133">@CVEannounce</a></span></li>
+        <li><b>A UK minister advises citizens to open a second bank account</b> in case their bank is hit by a cyberattack. <span class="src"><a href="https://x.com/Dinosn/status/2128679563504898502">@Dinosn</a> · <a href="https://x.com/HackingLZ/status/2128464325417324710">@HackingLZ quoting @BBCNews</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-narzedzia" data-cat="narzedzia">
+      <h3>Tools &amp; research <span class="count">5</span></h3>
+      <ul class="brief">
+        <li><b>Tools:</b> a global edition of the ARTEX testing framework (for detection and defence), AdminToSystem-HTTP.sys, a weekly ZAP build, the HimitsuObfuscator obfuscator and HTML sanitisation libraries (js-xss, html-sanitizer, AntiSamy). <span class="src"><a href="https://x.com/KitPloit/status/2128399070158893103">@KitPloit</a> · <a href="https://x.com/CyberWarship/status/2128436332313636870">@CyberWarship</a> · <a href="https://x.com/KitPloit/status/2128721157763355055">@KitPloit</a></span></li>
+        <li><b>Unverified: Cobalt Strike has been down for more than six days,</b> red teams complain; the vendor is silent. <span class="src"><a href="https://x.com/HackingLZ/status/2128556343095181819">@HackingLZ quoting @v3ga_hax</a></span></li>
+        <li><b>AI on offence:</b> in tests run by STÖK, open-weight models find more web app vulnerabilities at a fraction of the cost; NahamSec reports a first sandbox escape of an AI agent; HackingLZ criticises pentest "harnesses" where the LLM also does what should be deterministic. <span class="src"><a href="https://x.com/stokfredrik/status/2128440173989958108">@stokfredrik</a> · <a href="https://x.com/NahamSec/status/2128667260252553694">@NahamSec</a> · <a href="https://x.com/HackingLZ/status/2128685825760297160">@HackingLZ</a></span></li>
+        <li><b>Metasploit, new "Hacktics &amp; Telemetry" episode:</b> GeoServer pre-auth RCE, ARTEX threats and Zimbra calendar forgery. <span class="src"><a href="https://x.com/metasploit/status/2128507298054357208">@metasploit</a></span></li>
+        <li><b>Market:</b> Aikido Security valued at $4 billion after a $370 million round; SentinelOne with $315 million Q3 revenue (+22%). <span class="src"><a href="https://x.com/SecurityWeek/status/2128515854656577995">@SecurityWeek</a> · <a href="https://x.com/SentinelOne/status/2128597385458725236">@SentinelOne</a></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="en-k-lektury" data-cat="lektury">
+      <h3>Reading &amp; guides <span class="count">6</span></h3>
+      <ul class="brief">
+        <li><b>Darknet Diaries, episode 183:</b> S1REN on the unknowns of pentesting, from a dead-end login page to an airport team bursting into the room. <span class="src"><a href="https://x.com/JackRhysider/status/2128566356089909683">@JackRhysider</a></span></li>
+        <li><b>Kaspersky's Q3 report:</b> AI finds bugs faster than vendors can patch them, yet the most-detected exploits still target bugs from 2017–2018. <span class="src"><a href="https://x.com/kaspersky/status/2128459190444134799">@kaspersky</a></span></li>
+        <li><b>On metrics and patching:</b> Anton Chuvakin on SOC metrics in the AI era; The Hacker News on attacks taking 18 hours on average while patching critical flaws in finance takes 62 days. <span class="src"><a href="https://x.com/anton_chuvakin/status/2128567963997380678">@anton_chuvakin</a> · <a href="https://x.com/TheHackersNews/status/2128461876631941249">@TheHackersNews</a></span></li>
+        <li><b>Breach Please on the hardcoded password in an HPE product</b> as a sign of problems in the software development process. <span class="src"><a href="https://x.com/MalwareJake/status/2128592347093221675">@MalwareJake</a></span></li>
+        <li><b>Conferences and courses:</b> "Reverse-Bleichenbacher" at Black Hat Asia, board-level sessions at Black Hat Europe on 8 December, the SANS SEC546 course on securing AI agents, SANS CDI on 14–19 December, SOCON 2027 and ContinuumCon 2027. <span class="src"><a href="https://x.com/BlackHatEvents/status/2128391548698026108">@BlackHatEvents</a> · <a href="https://x.com/BlackHatEvents/status/2128413982012608661">@BlackHatEvents</a> · <a href="https://x.com/SANSInstitute/status/2128500775043117286">@SANSInstitute</a> · <a href="https://x.com/SANSInstitute/status/2128504632825500043">@SANSInstitute</a> · <a href="https://x.com/SpecterOps/status/2128610265495146961">@SpecterOps</a> · <a href="https://x.com/_JohnHammond/status/2128549959289000311">@_JohnHammond</a></span></li>
+        <li><b>Calendar and learning:</b> day three of PentesterLab's advent code review, TryHackMe's Advent of Cyber survival kit, Runa Sandvik's newsletter (including malware targeting civil society in Azerbaijan) and theXSSrat's book on recon and API testing. <span class="src"><a href="https://x.com/PentesterLab/status/2128618849453138113">@PentesterLab</a> · <a href="https://x.com/tryhackme/status/2128490713448927612">@tryhackme</a> · <a href="https://x.com/runasand/status/2128541226869866576">@runasand</a> · <a href="https://x.com/theXSSrat/status/2128499089008447562">@theXSSrat</a></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Sources: posts from the last ~24 h by selected cybersecurity accounts on X, plus the reports those posts refer to.
+  </footer>
+  </div><!-- /lang-en -->
+
+
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Na górę / Back to top">↑</button>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('langBtn');
+    var titles = { pl: 'Gazetka Cyber — 04.12.2026', en: 'Cyber Daily — 4 Dec 2026' };
+    function set(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.title = titles[lang];
+      btn.textContent = lang === 'en' ? '🇵🇱 Polski' : '🇬🇧 English';
+      try { localStorage.setItem('gazetka-cyber-lang', lang); } catch (e) {}
+    }
+    var saved = 'pl';
+    try { saved = localStorage.getItem('gazetka-cyber-lang') || 'pl'; } catch (e) {}
+    set(saved);
+    btn.addEventListener('click', function () {
+      set(root.getAttribute('data-lang') === 'en' ? 'pl' : 'en');
+      window.scrollTo(0, 0);
+    });
+
+    // wyszukiwarka newsów: filtruje pozycje w obrębie jednej wersji językowej
+    document.querySelectorAll('.news').forEach(function (news) {
+      var input = news.querySelector('.news-filter'), empty = news.querySelector('.no-results');
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase(), any = false;
+        news.querySelectorAll('.cat').forEach(function (cat) {
+          var shown = 0;
+          cat.querySelectorAll('li').forEach(function (li) {
+            var ok = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+            li.hidden = !ok; if (ok) shown++;
+          });
+          cat.hidden = shown === 0; if (shown) any = true;
+        });
+        empty.style.display = any ? 'none' : 'block';
+      });
+    });
+
+    // filtrowanie po kategorii: liczniki na stronie 1 i chipy w „Wszystkie newsy”
+    document.querySelectorAll('div.lang-pl, div.lang-en').forEach(function (block) {
+      var note = block.querySelector('.filter-note');
+      var current = 'all';
+      function apply(f) {
+        current = f;
+        var wanted = f === 'all' ? null : f.split(' ');
+        function match(el) {
+          if (!wanted) return true;
+          var cats = (el.getAttribute('data-cat') || '').split(' ');
+          return wanted.some(function (w) { return cats.indexOf(w) !== -1; });
+        }
+        block.querySelectorAll('article.full').forEach(function (a) { a.classList.toggle('f-off', !match(a)); });
+        block.querySelectorAll('.pair').forEach(function (p) {
+          var shown = p.querySelectorAll('article.full:not(.f-off)').length;
+          p.classList.toggle('f-off', shown === 0);
+          p.classList.toggle('solo', shown === 1);
+        });
+        block.querySelectorAll('section.cat').forEach(function (s) { s.classList.toggle('f-off', !match(s)); });
+        block.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-filter') === f && f !== 'all'); });
+        var allChip = block.querySelector('.chips [data-filter="all"]'); if (allChip) allChip.classList.toggle('on', f === 'all');
+        if (note) {
+          var label = block.querySelector('.chips [data-filter="' + f.split(' ')[0] + '"]');
+          note.querySelector('span').textContent = label ? label.textContent : f;
+          note.classList.toggle('show', f !== 'all');
+        }
+      }
+      block.querySelectorAll('[data-filter]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-filter');
+          apply(f === current ? 'all' : f);
+          if (b.classList.contains('stat')) {
+            var target = block.querySelector('h2.section');
+            if (target) target.scrollIntoView();
+          }
+        });
+      });
+      if (note) note.querySelector('button').addEventListener('click', function () { apply('all'); });
+    });
+
+    // przycisk „na górę”
+    var up = document.getElementById('toTop');
+    window.addEventListener('scroll', function () { up.classList.toggle('show', window.scrollY > 800); });
+    up.addEventListener('click', function () { window.scrollTo(0, 0); });  })();
+</script>
+</body>
+</html>
+
